@@ -1,4 +1,4 @@
-This page documents how to make use of netnet's menu/dialogue system. For general notes on how the menu/dialogue system works refer to it's section in the [Project Architecture](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture#NNM) wiki page. Additionally you can refer to the high-level documentation at the top of the [www/js/Menu.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/Menu.js) file itself.
+This page documents how to make use of netnet's menu/dialogue system. For general notes on how the menu/dialogue system works refer to it's section in the [Project Architecture](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture#NNM) wiki page. Additionally you can refer to the high-level documentation at the top of the [www/js/MenuManager.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/MenuManager.js) file itself.
 
 
 # NNM.showTextBubble()

@@ -32,7 +32,7 @@ The main JavaScript file is [www/js/main.js](https://github.com/netizenorg/netne
 ```js
 const NNE = new Netitor({ /* configuration details */})
 const NNW = new WindowManager({ /* configuration details */})
-const NNM = new Menu({ /* configuration details */})
+const NNM = new MenuManager({ /* configuration details */})
 ```
 
 ## [NNE](https://github.com/netizenorg/netitor)
@@ -62,12 +62,12 @@ The window manager also handles theme changes, both for the netitor but also for
 Additional documentation can be found at the top of the [www/js/WindowManager.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/WindowManager.js) file itself.
 
 
-## [NNM](https://github.com/netizenorg/netnet.studio/blob/master/www/js/Menu.js)
+## [NNM](https://github.com/netizenorg/netnet.studio/blob/master/www/js/MenuManager.js)
 
 This is the instance of the netnet's menu/dialogue system. Though technically the entire SPA *is* netnet, it's presence is really in the menu/dialogue system made most apparent by the fact that this is where netnet's face lives. Clicking on netnet's face opens it's "main menu", a circular/radial menu with options set when it's initially instantiated:
 
 ```js
-const NNM = new Menu({
+const NNM = new MenuManager({
   ele: '#nn-menu', // id of the element to inject the menu system into
   radius: 100, // radius of the radial circle of menu options when opened
   items: { // the menu's options
