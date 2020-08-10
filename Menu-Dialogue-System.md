@@ -1,25 +1,25 @@
-This page documents how to make use of netnet's menu/dialogue system. For general notes on how the menu/dialogue system works refer to it's section in the [Project Architecture](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture#nnm) wiki page. Additionally you can refer to the high-level documentation at the top of the [www/js/Menu.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/Menu.js) file itself.
+This page documents how to make use of netnet's menu/dialogue system. For general notes on how the menu/dialogue system works refer to it's section in the [Project Architecture](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture#NNM) wiki page. Additionally you can refer to the high-level documentation at the top of the [www/js/Menu.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/Menu.js) file itself.
 
 
-# nnm.showTextBubble()
+# NNM.showTextBubble()
 
-As explained in the [Project Architecture](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture#nnm) the two methods in charge of displaying and removing dialogue bubbles are `nnm.showTextBubble()` and `nnm.hideTextBubble()`, here are a few simple examples (again refer to the Project Architecture page for more detailed explanation on these):
+As explained in the [Project Architecture](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture#NNM) the two methods in charge of displaying and removing dialogue bubbles are `NNM.showTextBubble()` and `NNM.hideTextBubble()`, here are a few simple examples (again refer to the Project Architecture page for more detailed explanation on these):
 
 ```js
-nnm.showTextBubble('hi')
+NNM.showTextBubble('hi')
 
-nnm.showTextBubble('click <a href="http://me.com" target="_blank">me</a>')
+NNM.showTextBubble('click <a href="http://me.com" target="_blank">me</a>')
 
 const img = document.createElement('img')
 img.src = 'images/menu/search.png'
 img.style.width = '100px'
 img.onclick = () => { alert('this is an image') }
-nnm.showTextBubble(img)
+NNM.showTextBubble(img)
 
 // we can also highlight a particular line of text in the editor
 // to draw attention to it when the bubble is open
 
-nnm.showTextBubble({
+NNM.showTextBubble({
   content: 'I like what you did here.',
   highlight: 5,
   highlightColor: 'rgba(0, 255, 0, 0.25)'
@@ -28,24 +28,24 @@ nnm.showTextBubble({
 // if no highlightColor is specified, the default color is #E6DB6F69
 
 // the examples above will all include the default "ok" option
-// which, when clicked, will call `nnm.hideTextBubble()`
+// which, when clicked, will call `NNM.hideTextBubble()`
 // but we can of course create our own options...
 
-nnm.showTextBubble({
+NNM.showTextBubble({
   content: 'do you like music?',
   options: {
     'of course!': () => {
       playMusic()
-      nnm.hideTextBubble()
+      NNM.hideTextBubble()
     },
-    'no thnx': () => { nnm.hideTextBubble() }
+    'no thnx': () => { NNM.hideTextBubble() }
   }
 })
 ```
 
 # Content Array
 
-It's very likely that at times we'll want to have netnet say a lot more than fits into a single text bubble comfortably. In these sorts of situations we can pass an array of objects into the `nnm.showTextBubble(arr)`, for example:
+It's very likely that at times we'll want to have netnet say a lot more than fits into a single text bubble comfortably. In these sorts of situations we can pass an array of objects into the `NNM.showTextBubble(arr)`, for example:
 
 ![netnet dialogue](dialogue-array1.gif)
 
@@ -57,7 +57,7 @@ const arr = [
   { content: 'It\'s called GML or Graffiti Markup Language.'}
 ]
 
-nnm.showTextBubble(arr)
+NNM.showTextBubble(arr)
 ```
 We can of course pass objects which include the other aforementioned parameters including our own custom options per text bubble, for example:
 
@@ -76,14 +76,14 @@ const arr = [
     content: 'There are even more ways to specify colors in CSS.',
     options: {
       'launch color widget': () => { openColorWidghet() },
-      'cool, i\'ll experiment': () => { nnm.hideTextBubble() }
+      'cool, i\'ll experiment': () => { NNM.hideTextBubble() }
     }
   }
 ]
 
-nnm.showTextBubble(arr)
+NNM.showTextBubble(arr)
 ```
-The [www/js/TextBubble.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/TextBubble.js) class (which is what the menu/dialogue system uses behind the scenes when calling `nnm.showTextBubble()`) handles creating "previous" and "next" buttons if/when there is a prior/subsequent text bubble to display. It will additionally add an "ok" button to close the text bubble on the last object which will call. But you can override these defaults by passing in your own options object and using the TextBubble's internal `.next()` and `.prev()` methods:
+The [www/js/TextBubble.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/TextBubble.js) class (which is what the menu/dialogue system uses behind the scenes when calling `NNM.showTextBubble()`) handles creating "previous" and "next" buttons if/when there is a prior/subsequent text bubble to display. It will additionally add an "ok" button to close the text bubble on the last object which will call. But you can override these defaults by passing in your own options object and using the TextBubble's internal `.next()` and `.prev()` methods:
 
 ![netnet dialogue](dialogue-array3.gif)
 
@@ -113,12 +113,12 @@ const arr = [
     content: 'It\'s called GML or <a href="https://en.wikipedia.org/wiki/Graffiti_Markup_Language" target="_blank">Graffiti Markup Language</a>.',
     options: {
       'wait a sec, go back.':  (e) => { e.prev() },
-      'cool thnx for the info!': () => { nnm.hideTextBubble() }
+      'cool thnx for the info!': () => { NNM.hideTextBubble() }
     }
   }
 ]
 
-nnm.showTextBubble(arr)
+NNM.showTextBubble(arr)
 ```
 
 # Non-linear Conversations
@@ -150,10 +150,10 @@ const arr = [
     id: 'finished',
     content: 'Great! hope you had a good time!',
     options: {
-      'i did, thnx': () => { nnm.hideTextBubble() }
+      'i did, thnx': () => { NNM.hideTextBubble() }
     }
   },
 ]
 
-nnm.showTextBubble(arr)
+NNM.showTextBubble(arr)
 ```

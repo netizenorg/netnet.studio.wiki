@@ -5,7 +5,7 @@ Widgets are multi-purpose independent windows. They can be used during tutorials
 
 # Basic Widget
 
-The [Widget](https://github.com/netizenorg/netnet.studio/blob/master/www/js/Widget.js) class can be used to instantiate new widgets. A widget is a window styled to match netnet's current theme. This includes shadows that respond to the mouse's position. If the window manager update's netnet's theme all widgets will automatically update their themes to match. (for more info on `nnw.updateTheme()` and other window manager methods refer to the [nnw](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture#nnw) section in the Project Architecture wiki page)
+The [Widget](https://github.com/netizenorg/netnet.studio/blob/master/www/js/Widget.js) class can be used to instantiate new widgets. A widget is a window styled to match netnet's current theme. This includes shadows that respond to the mouse's position. If the window manager update's netnet's theme all widgets will automatically update their themes to match. (for more info on `NNW.updateTheme()` and other window manager methods refer to the [nnw](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture#NNW) section in the Project Architecture wiki page)
 
 To instantiate a new widget:
 ```js
@@ -71,7 +71,7 @@ class RandomColor extends Widget {
     const b = Math.floor(Math.random() * 255)
     const a = (this.alpha) ? Math.round(Math.random() * 10) / 10 : 1
     const code = `rgba(${r}, ${g}, ${b}, ${a})`
-    nne.cm.replaceSelection(code)
+    NNE.cm.replaceSelection(code)
   }
 
   exampleMethod () {
