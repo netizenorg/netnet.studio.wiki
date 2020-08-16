@@ -44,13 +44,15 @@ w.height = '1080px'
 
 ## Widget Methods
 
-It's important to note that instantiating the widget creates it in memory, but it does not visually present it to the user. In order to display the widget we need to use the instance's `.open()` method. There's also a method for hiding the widget (while maintaining it in memory) as well as methods for resizing and positioning:
+It's important to note that instantiating the widget creates it in memory, but it does not visually present it to the user. In order to display the widget we need to use the instance's `.open()` method. There's also the `.close()` method for hiding the widget (while maintaining it in memory) as well as methods for resizing and positioning:
 ```js
 w.position(x, y, z)     // update position
 w.resize(width, height) // update size
 w.open()                // display
 w.close()               // hide
 ```
+
+That said, if you want the [StateManager](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) to keep track of the Widget instance you should call `STORE.dispatch('LOAD_WIDGETS', { name: w })` assuming `w` is an instance of the `Widget` class and 'name' is a unique key to be stored in the global `WIDGETS` object. This has the added benefit of ensuring the widget shows up in the main menu's widgets sub-menu. For more info see the [State Management Wiki](https://github.com/netizenorg/netnet.studio/wiki/State-Management)  
 
 # Extending a Widget's Functionality
 
@@ -85,4 +87,7 @@ rc.open()
 rc.exampleMethod()
 ```
 
-The window manager handles loading all of netnet's widget classes when the page loads. In order for the window manager to find the widgets they need be saved in the `www/js/widgets` directory. The directory also has an `ExampleWidget.js` file which can be copied and used as a template or starting point.
+The window manager handles loading all of netnet's widget classes when the page loads. In order for the window manager to find the widgets they need be saved in the `www/widgets` directory. The directory also has an `ExampleWidget.js` file which can be copied and used as a template or starting point.
+
+
+### Next: [Creating Tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials)

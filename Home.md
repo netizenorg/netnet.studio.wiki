@@ -32,7 +32,6 @@ But that can get annoying, so it's better to just install a [standard plugin](ht
 # Details
 
 - ## [Project Architecture](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture)
-- - ### [Window Manager](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture#nnw)
-- - ### [Menu System](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture#nnm)
-- ## [Menu Dialogue System](https://github.com/netizenorg/netnet.studio/wiki/Menu-Dialogue-System)
+- ## [State Management](https://github.com/netizenorg/netnet.studio/wiki/State-Management)
 - ## [Creating Widgets](https://github.com/netizenorg/netnet.studio/wiki/Creating-Widgets)
+- ## [Creating Tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials)
