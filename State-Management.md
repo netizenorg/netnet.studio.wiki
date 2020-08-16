@@ -1,5 +1,3 @@
-**COMING SOON**
-
 The [StateManager.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) class (instantiated as the global variable `STORE`) is netnet's State Managment system. It's worth noting that some parts of netnet's state are managed elsewhere. Specifically, the netitor's history (in terms of the actual code we type into it) is managed by the netitor instance `NNE`. Also, widgets && other smaller components *might* handle certain details regarding their state (like that of it's view/presentation) on their own (managed by the instances of the other Manager classes, see the [Project Architecture Wiki](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture) for more on that)
 
 ## a note on the "Flux" architecture
