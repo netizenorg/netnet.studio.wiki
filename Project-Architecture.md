@@ -33,8 +33,8 @@ The main JavaScript file is [www/js/main.js](https://github.com/netizenorg/netne
 const STORE = new StateManager()
 const NNE = new Netitor({ /* configuration details */})
 window.NNT = new TutorialManager()
-window NNW = new WindowManager()
-window NNM = new MenuManager()
+window.NNW = new WindowManager()
+window.NNM = new MenuManager()
 ```
 Then it set's up the event listeners, both for the netitor events as well as global window events.
 
