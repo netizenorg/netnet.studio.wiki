@@ -65,7 +65,6 @@ window.TUTORIAL = {
 
 ## the "steps" array
 
-![netnet dialogue](dialogue-array1.gif)
 
 ```js
 window.TUTORIAL = {
@@ -77,10 +76,10 @@ window.TUTORIAL = {
   ]
 }
 ```
+![netnet dialogue](dialogue-array1.gif)
+
 
 ## linear tutorials
-
-![netnet dialogue](dialogue-array2.gif)
 
 ```js
 window.TUTORIAL = {
@@ -109,12 +108,12 @@ window.TUTORIAL = {
   ]
 }
 ```
+![netnet dialogue](dialogue-array2.gif)
+
 
 ### customizing "next" and "previous" buttons
 
 The TutorialManager handles creating "previous" and "next" buttons if/when there are prior/subsequent steps to display. It will additionally add an "ok" button to finish the tutorial at the last step. But you can override these defaults by passing in your own options object and using the TutorialManager's internal `.next()` and `.prev()` methods:
-
-![netnet dialogue](dialogue-array3.gif)
 
 ```js
 [
@@ -149,10 +148,10 @@ The TutorialManager handles creating "previous" and "next" buttons if/when there
   }
 ]
 ```
+![netnet dialogue](dialogue-array3.gif)
+
 
 # non-linear tutorials
-
-![netnet dialogue](dialogue-array4.gif)
 
 What if we want to have a non-linear conversation with netnet? Where the user's option determines which dialogue they see next? In these instances we need to give our step objects an additional `id` property, which can be any string (but need to be unique to other id's in the array). We can then use the TutorialManager's internal `.goTo()` method in the option's callback functions by passing in the id of the step we want netnet to switch to when the user picks that option.
 
@@ -187,3 +186,4 @@ const arr = [
   },
 ]
 ```
+![netnet dialogue](dialogue-array4.gif)
