@@ -210,6 +210,36 @@ STORE.is('SHOWING_TUTORIAL')
 STORE.is('SHOWING_TUTORIAL_TEXT')
 ```
 
+As mentioned earlier, the StateManager also keeps track of the state changes in `STORE.history`, while you can write your own logic to compare the current state to previous states as far back in netnet's history as you'd like, you can quickly access the state immediately preceding the current state `STORE.state` by querying `STORE.prior`. There is also an `.didChange()` method you could use to quickly see if a particular property of the state changed between the most recent action and the one that immediately preceded it, for example:
+```js
+// always returns a boolean, true/false
+STORE.didChange('layout') // did the layout change?
+STORE.didChange('tutorial.id') // did the current id (ie. step) change?
+STORE.didChange('tutorial') // has any part of the tutorial changed?
+// ...etc
+```
+
+# Subscribing to Changes
+
+If you're creating a widget that needs to react to changes in the state you can register listeners in it's constructor using the `.subscribe(property, callback)` method. The first argument is the property to watch and the second is the callback function to run if/when it changes.
+
+Similar to the `.didChange()` method mentioned above, the property should be written as a string, ex: 'layout' (to listen for changes in netnet's layout) or 'tutorial' to listen for changes in tutorial data. Some state properties (eduinfo, errors, tutorial) have sub-properties, if you'd like to watch for changes in a sub-property only you can pass a string with the dot notation like `tutorial.id`, which will listen specifically for changes in the current 'id', (ie. if we've changed steps) and will ignore changes to `tutorial.display` (ie. if the text bubble was hidden as a result of some other interaction).
+
+The callback function gets passed the current value of the property you're listening for, here's an example of what it looks like to setup a listener:
+
+```js
+// will log every time the theme changes
+STORE.subscribe('theme', (theme) => {
+  console.log(theme)
+})
+
+// will log every time we change steps in the tutorial
+STORE.subscribe('tutorial.id', (id) => {
+  // ...id of the current step in the tutorial
+  console.log(id)
+})
+```
+
 # Future Thoughts
 ## a few other misc potential benefits
 
