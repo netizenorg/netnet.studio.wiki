@@ -156,7 +156,9 @@ Here's an example of a functioning linear steps array with custom options:
 
 ## using widgets
 
-We can of course add other buttons to trigger other behavior, like opening up a custom widget, here's another simple (but totally functional) example:
+We can of course add other buttons to trigger other behavior, like opening up a custom widget, this can be done using `.open('widget name')` an alias for ` STORE.dispatch('OPEN_WIDGET', 'name')`. There's also `.close('widget name')`  an alias for ` STORE.dispatch('CLOSE_WIDGET', 'name')`
+
+Here's another simple (but totally functional) example:
 
 ```js
 window.TUTORIAL = {
@@ -177,12 +179,8 @@ window.TUTORIAL = {
     {
       content: 'There are even more ways to specify colors in CSS.',
       options: {
-        'launch color widget': () => {
-          STORE.dispatch('OPEN_WIDGET', 'color wheel')
-        },
-        'cool, i\'m done': (e) => {
-          e.fin() // an alias for e.end() (^___^)
-        }
+        'launch color widget': () => e.open('color wheel'),
+        'cool, i\'m done': (e) => e.fin() // an alias for e.end() (^___^)
       }
     }
   ]
@@ -209,9 +207,7 @@ What if we want to have a non-linear conversation with netnet? Where the user's 
     id: 'more-experimenting',
     content: 'Ok great, dont\'t forget about the helpful widgets!',
     options: {
-      'open color widget': () => {
-        STORE.dispatch('OPEN_WIDGET', 'color picker')
-      },
+      'open color widget': (e) => e.open('color picker'),
       'ok, i\'m done': (e) => e.goTo('last')
     }
   },
