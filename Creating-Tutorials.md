@@ -46,7 +46,9 @@ In the root directory of a tutorial, we need to define all the meta data in a js
 ```
 
 **main** should be a path to the js file containing our tutorial data.
+
 **checkpoints** is an optional object netnet uses to create the "table of contents" or "list of chapters", the values for whic should be id names from the associated steps (ie. where those "chapters" begin).
+
 **endnotes** sources for any external references or sources for claims made throughout the tutorial.
 
 
