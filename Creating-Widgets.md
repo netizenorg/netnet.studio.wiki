@@ -11,14 +11,14 @@ To instantiate a new widget:
 ```js
 const w = new Widget({
   title: 'settings',
-  content: element
+  innerHTML: element
 })
 ```
-Where the value of the content property (ie. `element`) can either be an string (including an html string like `<h1>Hello World!</h1>`) or an instance of HTMLElement (ie. a DOM element, `const element = document.createElement('h1')`). If we'd like to instantiate the widget at a particular location and/or at a particular size we can use these optional properties:
+Where the value of the innerHTML property can either be an string (including an html string like `<h1>Hello World!</h1>`) or an instance of HTMLElement (ie. a DOM element, `const element = document.createElement('h1')`). If we'd like to instantiate the widget at a particular location and/or at a particular size we can use these optional properties:
 ```js
 const w = new Widget({
   title: 'settings', // required
-  content: element,  // optional
+  innerHTML: element,  // optional
   x: 20,             // optional
   y: 20,             // optional
   z: 100,            // optional
@@ -33,7 +33,7 @@ We can pass these properties a number or a CSS string, like `x: '50vw'` and `wid
 All the properties passed in the constructor's options argument can also be accessed/updated via the instance's properties, for example:
 ```js
 w.title = 'layout settings'
-w.content = '<h1>these are the options</h1>'
+w.innerHTML = '<h1>these are the options</h1>'
 
 w.x = innerWidth / 2
 w.y = '50vh'
@@ -63,7 +63,7 @@ class RandomColor extends Widget {
     super(opts)
     this.alpha = opts.alpha || false
     this.title = 'Random Color'
-    this.content = `<button>insert color</button>`
+    this.innerHTML = `<button>insert color</button>`
     this.$('button').onclick = () => { this.click() }
   }
 
