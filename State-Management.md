@@ -104,9 +104,23 @@ STORE.dispatch('CLOSE_WIDGET', 'welcome')
 
 ### tutorial action types
 
-**IN PROGRESS**
-**IN PROGRESS**
-**IN PROGRESS**
+It's unlikely that any widgets will need to make use of these actions, but they are used by the [TutorialManager.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) as well as in tutorial steps (see the [Creating Tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials) wiki for more info).
+
+```js
+// this is called by the TutorialManager when a new tutorial is loaded
+STORE.dispatch('TUTORIAL_DATA', data) // { steps, id, editable }
+
+// to jump to a particular step
+STORE.dispatch('TUTORIAL_GOTO', 'intro') // for non-linear tutorials
+STORE.dispatch('TUTORIAL_NEXT_STEP') // for linear tutorials
+STORE.dispatch('TUTORIAL_PREV_STEP') // for linear tutorials
+
+// momentarily hide netnet's text bubble, but keep the tutorial data loaded
+STORE.dispatch('HIDE_TUTORIAL_TEXT')
+
+// should be dispatched at the end of the tutorial
+STORE.dispatch('TUTORIAL_FINISHED')
+```
 
 ### netitor edu-info and error actions types
 
