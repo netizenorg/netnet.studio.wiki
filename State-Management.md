@@ -247,7 +247,4 @@ As mentioned above in "the Basics" section, in order to change state we have to 
 
 We're not really making much use of these history array's right now, but this opens the door to all kinds of possibilities: being able to time travel back and fourth through different states, being able to record and replay states (think debugging) each attributed to a particular action (or rather recording/replaying the actions to be more specific). Just something we might want to consider in the future, not just for debugging but maybe also to test/study the way folks use/navigate through netnet.
 
-We might also want to consider adding some sort of event system to the StateManager, so that a widget or tutorial can "subscribe" (or listen for) certain actions && trigger their own logic when they occur. Similar to how Redux's `store.subsribe(listener)` works.
-
-
 ### Next: [Creating Widgets](https://github.com/netizenorg/netnet.studio/wiki/Creating-Widgets)
