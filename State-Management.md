@@ -102,29 +102,14 @@ STORE.dispatch('OPEN_WIDGET', 'welcome')
 STORE.dispatch('CLOSE_WIDGET', 'welcome')
 ```
 
-### tutorial action types
-
-It's unlikely that any widgets will need to make use of these actions, but they are used by the [TutorialManager.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) as well as in tutorial steps (see the [Creating Tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials) wiki for more info).
-
+To delete a widget from memory use the following action:
 ```js
-// this is called by the TutorialManager when a new tutorial is loaded
-STORE.dispatch('TUTORIAL_DATA', data) // { steps, id, editable }
-
-// to jump to a particular step
-STORE.dispatch('TUTORIAL_GOTO', 'intro') // for non-linear tutorials
-STORE.dispatch('TUTORIAL_NEXT_STEP') // for linear tutorials
-STORE.dispatch('TUTORIAL_PREV_STEP') // for linear tutorials
-
-// momentarily hide netnet's text bubble, but keep the tutorial data loaded
-STORE.dispatch('HIDE_TUTORIAL_TEXT')
-
-// should be dispatched at the end of the tutorial
-STORE.dispatch('TUTORIAL_FINISHED')
+STORE.dispatch('DELETE_WIDGET', 'welcome')
 ```
 
 ### netitor edu-info and error actions types
 
-I'm not sure how likely any of these will need to be used by widgets or tutorials (perhaps the error actions?), but in the interest of documenting all the action types in the `STORE`, we also have the following:
+These actions are used by the netitor to display errors and edu-info, but I imagine at times a widget or tutorial may want netnet to let the user know about something, be it some issue (ie `_ERROR_`) or some information (ie. `_EDU_`):
 
 ```js
 // example edu-object, includes the content to be displayed
@@ -167,6 +152,26 @@ STORE.dispatch('HIDE_ERROR_ALERT')
 STORE.dispatch('HIDE_ERROR_TEXT')
 // clears the error data from state
 STORE.dispatch('CLEAR_ERROR')
+```
+
+### tutorial action types
+
+It's unlikely that any widgets will need to make use of these actions, but they are used by the [TutorialManager.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) as well as in tutorial steps (see the [Creating Tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials) wiki for more info).
+
+```js
+// this is called by the TutorialManager when a new tutorial is loaded
+STORE.dispatch('TUTORIAL_DATA', data) // { steps, id, editable }
+
+// to jump to a particular step
+STORE.dispatch('TUTORIAL_GOTO', 'intro') // for non-linear tutorials
+STORE.dispatch('TUTORIAL_NEXT_STEP') // for linear tutorials
+STORE.dispatch('TUTORIAL_PREV_STEP') // for linear tutorials
+
+// momentarily hide netnet's text bubble, but keep the tutorial data loaded
+STORE.dispatch('HIDE_TUTORIAL_TEXT')
+
+// should be dispatched at the end of the tutorial
+STORE.dispatch('TUTORIAL_FINISHED')
 ```
 
 # Checking the Current State
