@@ -20,7 +20,7 @@ In a nutshell, the idea is we keep netnet's high-level state in a single object,
   menu: false, // displaying main menu or not
   eduinfo: { display: false, payload: null }, // current edu-info data
   errors: { display: false, index: -1, list: [] }, // current errors data
-  tutorial: { display: false, key: null, steps: {} } // current tutorial data
+  tutorial: { display: false, id: null, steps: {} } // current tutorial data
 }
 ````
 Following the flux pattern, we manage iterations of state in a single "store" object (hence the name of our global variable `STORE`). netnet's current state at any given moment can be accessed via `STORE.state`, for example `STORE.state.layout` will return something like `'dock-left'`.
