@@ -14,7 +14,11 @@ const w = new Widget({
   innerHTML: element
 })
 ```
-Where the value of the innerHTML property can either be an string (including an html string like `<h1>Hello World!</h1>`) or an instance of HTMLElement (ie. a DOM element, `const element = document.createElement('h1')`). If we'd like to instantiate the widget at a particular location and/or at a particular size we can use these optional properties:
+Where the value of the innerHTML property can either be an string (including an html string like `<h1>Hello World!</h1>`) or an instance of HTMLElement (ie. a DOM element, `const element = document.createElement('h1')`).
+
+Widgets are resizable by default (the users can click and drag the bottom right corner to resize), but if you don't want a widget to be resizable by the user you can set the optional `resizable: false`
+
+If we'd like to instantiate the widget at a particular location and/or at a particular size we can use these optional properties:
 ```js
 const w = new Widget({
   title: 'settings', // required
@@ -23,7 +27,8 @@ const w = new Widget({
   y: 20,             // optional
   z: 100,            // optional
   width: 500,        // optional
-  height: 500        // optional
+  height: 500,       // optional
+  resizable: true   // optional
 })
 ```
 We can pass these properties a number or a CSS string, like `x: '50vw'` and `width: '100%'` and `y: '100px'`.
@@ -40,6 +45,7 @@ w.y = '50vh'
 w.z = 101
 w.width = '100%'
 w.height = '1080px'
+w.resizable = false
 ```
 
 ## Widget Methods
