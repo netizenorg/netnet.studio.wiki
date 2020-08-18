@@ -20,7 +20,7 @@ In a nutshell, the idea is we keep netnet's high-level state in a single object,
   menu: false, // displaying main menu or not
   eduinfo: { display: false, payload: null }, // current edu-info data
   errors: { display: false, index: -1, list: [] }, // current errors data
-  tutorial: { display: false, key: null, steps: {} } // current tutorial data
+  tutorial: { display: false, id: null, steps: {} } // current tutorial data
 }
 ````
 Following the flux pattern, we manage iterations of state in a single "store" object (hence the name of our global variable `STORE`). netnet's current state at any given moment can be accessed via `STORE.state`, for example `STORE.state.layout` will return something like `'dock-left'`.
@@ -251,8 +251,5 @@ STORE.subscribe('tutorial.id', (id) => {
 As mentioned above in "the Basics" section, in order to change state we have to dispatch an "action". Internally the StateManager defines how an action changes the state by passing the data to "action creator" methods which then pass augmented data to "reducers", pure functions which don't *alter* the state, but rather return new instances of it. One benefit of that is that we can keep track of previous verisons of the state, which we are doing in the `STORE.history` object which contains every previous iteration of the state in the `STORE.history.states` array, as well as the actions that triggered that state change in the `STORE.history.actions` array.
 
 We're not really making much use of these history array's right now, but this opens the door to all kinds of possibilities: being able to time travel back and fourth through different states, being able to record and replay states (think debugging) each attributed to a particular action (or rather recording/replaying the actions to be more specific). Just something we might want to consider in the future, not just for debugging but maybe also to test/study the way folks use/navigate through netnet.
-
-We might also want to consider adding some sort of event system to the StateManager, so that a widget or tutorial can "subscribe" (or listen for) certain actions && trigger their own logic when they occur. Similar to how Redux's `store.subsribe(listener)` works.
-
 
 ### Next: [Creating Widgets](https://github.com/netizenorg/netnet.studio/wiki/Creating-Widgets)
