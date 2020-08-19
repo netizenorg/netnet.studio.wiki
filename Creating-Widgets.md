@@ -3,7 +3,7 @@ Widgets are multi-purpose independent windows. They can be used during tutorials
 
 ![netnet widgets](widgets.gif)
 
-# Simplest Widget
+# the Simplest sort of Widget
 
 The [Widget](https://github.com/netizenorg/netnet.studio/blob/master/www/js/Widget.js) class can be used to instantiate new widgets. A widget is a window styled to match netnet's current theme. This includes shadows that respond to the mouse's position. If the window manager update's netnet's theme all widgets will automatically update their themes to match. (for more info on changing netnet's state including how to dispatch a `CHANGE_THEME` action see the [State Management](https://github.com/netizenorg/netnet.studio/wiki/State-Management) wiki page)
 
