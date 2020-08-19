@@ -74,7 +74,7 @@ Of course if we instantiate the widget outside of the dispatch call we could als
 
 If you instantiate a widget without loading it into netnet's state by dispatching a 'LOAD_WIDGETS' action, then not only will it not be managed by the StateManager but it also won't show up in the Widgets Menu (regardless of it's `.listed` value). **NOTE:** when instantiating a widget in a tutorial and including it in the `TUTORIAL.widgets` array, the TutorialManager will take care of dispatching the `LOAD_WIDGETS` action. See the [Creating Tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials) wiki for more on that.
 
-# Extending a Widget's Functionality
+# Custom Widgets (extending the base Widget class)
 
 The basic widget class is great for doing things like loading up images or videos, but for more interesting/complicated widgets we can create our own widget classes by extending the base widget class, for example:
 ```js
