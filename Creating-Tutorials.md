@@ -22,8 +22,12 @@ In the root directory of a tutorial, we need to define all the meta data in a js
 {
   "title": "New Media Art",
   "subtitle": "understanding digital art as a metamedia",
-  "author": "Nick Briz",
-  "preferredname": "Nick",
+  "author": {
+    "name": "Nick Briz",
+    "preferred": "Nick",
+    "url": "http://nickbriz.com"
+  },
+  "description": "Lorem ipsum dolor sit amet",
   "main": "main.js",
   "checkpoints": {
     "defining new media": "intro",
@@ -32,7 +36,7 @@ In the root directory of a tutorial, we need to define all the meta data in a js
     "new media as a cultural movement": "movement",
     "new media as an ecology": "ecology"
   },
-  "endnotes": [
+  "references": [
     {
       "note": "'Murray, Janet H.\"Inventing the Medium\" The New Media Reader. Ed. Noah Wardrip-Fruin & Nick Montfort. MIT Press, 2003.",
       "url": "http://www.newmediareader.com/book_samples/nmr-intro-murray-excerpt.pdf"
