@@ -1,11 +1,11 @@
 
-Widgets are multi-purpose independent windows. They can be used during tutorials to open up other media types (images, videos, gifs, audio, texts, 3D objects, etc). Widgets can also be there own miscellaneous utilities. For example we could create a widget that explains some concept using interactive graphics. Widgets can also be GUIs that interact with the netitor, for example a CSS generator that outputs to the line where the user's cursor is currently positioned. The sky's the limit!
+Widgets are multi-purpose independent windows. They can be used during tutorials to open up other media types (images, videos, gifs, audio, texts, 3D objects, etc). Widgets can also be their own miscellaneous utilities. For example we could create a widget that explains some concept using interactive graphics. Widgets can also be GUIs that interact with the netitor, for example a CSS generator that outputs to the line where the user's cursor is currently positioned. The sky's the limit!
 
 ![netnet widgets](widgets.gif)
 
-# Basic Widget
+# Simplest Widget
 
-The [Widget](https://github.com/netizenorg/netnet.studio/blob/master/www/js/Widget.js) class can be used to instantiate new widgets. A widget is a window styled to match netnet's current theme. This includes shadows that respond to the mouse's position. If the window manager update's netnet's theme all widgets will automatically update their themes to match. (for more info on `NNW.updateTheme()` and other window manager methods refer to the [nnw](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture#NNW) section in the Project Architecture wiki page)
+The [Widget](https://github.com/netizenorg/netnet.studio/blob/master/www/js/Widget.js) class can be used to instantiate new widgets. A widget is a window styled to match netnet's current theme. This includes shadows that respond to the mouse's position. If the window manager update's netnet's theme all widgets will automatically update their themes to match. (for more info on changing netnet's state including how to dispatch a `CHANGE_THEME` action see the [State Management](https://github.com/netizenorg/netnet.studio/wiki/State-Management) wiki page)
 
 To instantiate a new widget:
 ```js
@@ -16,26 +16,27 @@ const w = new Widget({
 ```
 Where the value of the innerHTML property can either be an string (including an html string like `<h1>Hello World!</h1>`) or an instance of HTMLElement (ie. a DOM element, `const element = document.createElement('h1')`).
 
-Widgets are resizable by default (the users can click and drag the bottom right corner to resize), but if you don't want a widget to be resizable by the user you can set the optional `resizable: false`
+Widgets are resizable by default (the users can click and drag the bottom right corner to resize), but if we don't want a widget to be resizable by the user we can set the optional `resizable: false`. When widgets are loaded into netnet using the `LOAD_WIDGETS` action (see Instantiating Widgets below) it will automatically be indexed and tracked by the Widgets Menu. If for whatever reason the Widgets Menu should not include this widget in it's list you can set the optional `listed: false`.
 
 If we'd like to instantiate the widget at a particular location and/or at a particular size we can use these optional properties:
 ```js
 const w = new Widget({
-  title: 'settings', // required
-  innerHTML: element,  // optional
-  x: 20,             // optional
-  y: 20,             // optional
-  z: 100,            // optional
-  width: 500,        // optional
-  height: 500,       // optional
-  resizable: true   // optional
+  title: 'settings',  // optional
+  innerHTML: element, // optional
+  x: 20,              // optional
+  y: 20,              // optional
+  z: 100,             // optional (keep z index between 100 and 200)
+  width: 500,         // optional
+  height: 500,        // optional
+  resizable: true,    // optional (should user be allowed to resize)
+  listed: false       // optional (should it appear in Widgets Menu)
 })
 ```
 We can pass these properties a number or a CSS string, like `x: '50vw'` and `width: '100%'` and `y: '100px'`.
 
 ## Widget properties
 
-All the properties passed in the constructor's options argument can also be accessed/updated via the instance's properties, for example:
+All the properties passed in the constructor's options argument can also be accessed/updated via the instance's properties at any point, for example:
 ```js
 w.title = 'layout settings'
 w.innerHTML = '<h1>these are the options</h1>'
@@ -46,6 +47,7 @@ w.z = 101
 w.width = '100%'
 w.height = '1080px'
 w.resizable = false
+w.listed = true
 ```
 
 ## Widget Methods
@@ -58,7 +60,19 @@ w.open()                // display
 w.close()               // hide
 ```
 
-That said, if you want the [StateManager](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) to keep track of the Widget instance you should call `STORE.dispatch('LOAD_WIDGETS', { name: w })` assuming `w` is an instance of the `Widget` class and 'name' is a unique key to be stored in the global `WIDGETS` object. This has the added benefit of ensuring the widget shows up in the main menu's widgets sub-menu. For more info see the [State Management Wiki](https://github.com/netizenorg/netnet.studio/wiki/State-Management)  
+# Instantiating Widgets
+
+In most cases we'll want the [StateManager](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) to keep track of the Widget instance, to make that happen we'll need to instantiate it like this:
+```js
+// the keyname has to be unique among the other globally loaded
+// widgets in the window.WIDGETS dictionary/object
+STORE.dispatch('LOAD_WIDGETS', {
+  keyname: new Widget({ title: 'settings', innerHTML: element })
+})
+```
+Of course if we instantiate the widget outside of the dispatch call we could also pass the instance into it like this: `STORE.dispatch('LOAD_WIDGETS', { name: w })` assuming `w` is an instance of a `Widget`.
+
+If you instantiate a widget without loading it into netnet's state by dispatching a 'LOAD_WIDGETS' action, then not only will it not be managed by the StateManager but it also won't show up in the Widgets Menu (regardless of it's `.listed` value). **NOTE:** when instantiating a widget in a tutorial and including it in the `TUTORIAL.widgets` array, the TutorialManager will take care of dispatching the `LOAD_WIDGETS` action. See the [Creating Tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials) wiki for more on that.
 
 # Extending a Widget's Functionality
 
@@ -67,33 +81,24 @@ The basic widget class is great for doing things like loading up images or video
 class RandomColor extends Widget {
   constructor (opts) {
     super(opts)
-    this.alpha = opts.alpha || false
     this.title = 'Random Color'
+    this.key = 'random-color'
     this.innerHTML = `<button>insert color</button>`
     this.$('button').onclick = () => { this.click() }
   }
 
   click () {
-    const r = Math.floor(Math.random() * 255)
-    const g = Math.floor(Math.random() * 255)
-    const b = Math.floor(Math.random() * 255)
-    const a = (this.alpha) ? Math.round(Math.random() * 10) / 10 : 1
-    const code = `rgba(${r}, ${g}, ${b}, ${a})`
+    const r = Maths.randomInt(255)
+    const g = Maths.randomInt(255)
+    const b = Maths.randomInt(255)
+    const code = `rgb(${r}, ${g}, ${b})`
     NNE.cm.replaceSelection(code)
-  }
-
-  exampleMethod () {
-    /* another example */
   }
 }
 ```
-```js
-const rc = new RandomColor({ x: 100, y: 20, alpha: true })
-rc.open()
-rc.exampleMethod()
-```
+> NOTE: Maths is one of netnet's global objects, see the Global Objects section in the [Project Architecture](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture) wiki
 
-The window manager handles loading all of netnet's widget classes when the page loads. In order for the window manager to find the widgets they need be saved in the `www/widgets` directory. The directory also has an `ExampleWidget.js` file which can be copied and used as a template or starting point.
+The [WindowManager](https://github.com/netizenorg/netnet.studio/tree/master/www/js#windowmanager) handles loading all of netnet's widget classes when the page loads. In order for the WindowManager to find the widgets they need be saved in the `www/widgets` directory. The directory also has an `ExampleWidget.js` file which can be copied and used as a template or starting point. Assuming we want to WindowManager to automatically instantiate (via `LOAD_WIDGETS`) for us, we need to make sure that the class name matches the name of the file itself and we also need to make sure we define a `.key` property in our constructor.
 
 
 ### Next: [Creating Tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials)

@@ -49,4 +49,12 @@ window.addEventListener('keydown', (e) => {/* shortcut keys */})
 
 If you want a deeper dive into how the instances of the different classes above work check out the [README](https://github.com/netizenorg/netnet.studio/blob/master/www/js/) in the repo's `wwww/js` directory.
 
+## Global Objects
+
+It's worth mentioning that in addition to these global variables there are a few global utility objects loaded into netnet (which we can see included in the list of `<script>` tags at the bottom of netnet's [www/indext.html](https://github.com/netizenorg/netnet.studio/blob/master/www/index.html) page) these are:
+
+- [Maths](https://github.com/nbriz/Maths) a simple JS class with static math functions not included in the JS standard library `Math` object.
+- [Colors](https://github.com/nbriz/Color) a simple JS class with static functions for doing different color maths, like converting a hex color value into an hsl string and vice-versa.
+- [Averigua](https://github.com/nbriz/Averigua) a simple JS class that checks for all sorts of things, like the type of browser the user is using, whether it's mobile or not, font support, audio support, etc.
+
 ### Next: [State Management](https://github.com/netizenorg/netnet.studio/wiki/State-Management)
