@@ -21,7 +21,7 @@ In the root directory of a tutorial, we need to define all the meta data in a js
 ```json
 {
   "title": "New Media Art",
-  "sub-title": "understanding digital art as a metamedia",
+  "subtitle": "understanding digital art as a metamedia",
   "author": "Nick Briz",
   "preferred-name": "Nick",
   "main": "main.js",
