@@ -20,7 +20,7 @@ In a nutshell, the idea is we keep netnet's high-level state in a single object,
   menu: false, // displaying main menu or not
   eduinfo: { display: false, payload: null }, // current edu-info data
   errors: { display: false, index: -1, list: [] }, // current errors data
-  tutorial: { display: false, id: null, steps: {} } // current tutorial data
+  tutorial: { display: false, url: null, id: null, steps: {} } // current tutorial data
 }
 ````
 Following the flux pattern, we manage iterations of state in a single "store" object (hence the name of our global variable `STORE`). netnet's current state at any given moment can be accessed via `STORE.state`, for example `STORE.state.layout` will return something like `'dock-left'`.
@@ -210,9 +210,11 @@ STORE.is('SHOWING_ERROR_TEXT')
 // or is the error/warning alert bubble up
 STORE.is('SHOWING_ERROR_ALERT')
 
-// ...STILL IN PROGRESS...
-STORE.is('SHOWING_TUTORIAL')
-STORE.is('SHOWING_TUTORIAL_TEXT')
+// is the specified widget currently open
+STORE.is('WIDGET_OPEN', 'widget keyname')
+
+// does netnet have a tutorial currently loaded
+STORE.is('TUTORIAL_LOADED')
 ```
 
 As mentioned earlier, the StateManager also keeps track of the state changes in `STORE.history`, while you can write your own logic to compare the current state to previous states as far back in netnet's history as you'd like, you can quickly access the state immediately preceding the current state `STORE.state` by querying `STORE.prior`. There is also an `.didChange()` method you could use to quickly see if a particular property of the state changed between the most recent action and the one that immediately preceded it, for example:
