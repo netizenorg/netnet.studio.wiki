@@ -23,7 +23,7 @@ In the root directory of a tutorial, we need to define all the meta data in a js
   "title": "New Media Art",
   "subtitle": "understanding digital art as a metamedia",
   "author": "Nick Briz",
-  "preferred-name": "Nick",
+  "preferredname": "Nick",
   "main": "main.js",
   "checkpoints": {
     "defining new media": "intro",
