@@ -165,7 +165,7 @@ window.TUTORIAL = {
   widgets: {
     'color wheel': new Widget({
       title: 'color wheel',
-      content: `<img src="https://cdn.sparkfun.com/assets/learn_tutorials/7/1/0/TertiaryColorWheel_Chart.png" alt="color wheel" style="width: 400px">`
+      innerHTML: `<img src="https://cdn.sparkfun.com/assets/learn_tutorials/7/1/0/TertiaryColorWheel_Chart.png" alt="color wheel" style="width: 400px">`
     })
   },
   steps: [
