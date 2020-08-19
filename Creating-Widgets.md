@@ -34,7 +34,7 @@ const w = new Widget({
 ```
 We can pass these properties a number or a CSS string, like `x: '50vw'` and `width: '100%'` and `y: '100px'`.
 
-## Widget properties
+## Widget Properties
 
 All the properties passed in the constructor's options argument can also be accessed/updated via the instance's properties at any point, for example:
 ```js
