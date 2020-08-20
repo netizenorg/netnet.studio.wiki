@@ -17,6 +17,7 @@ In a nutshell, the idea is we keep netnet's high-level state in a single object,
   theme: 'dark', // netnet's current color theme
   background: false, // false means we've got a gradient bg instead of solid
   widgets: [], // widgets which have been opened during this session
+  tutorials: [], // metadata list of 'in-house' tutorials
   menu: false, // displaying main menu or not
   eduinfo: { display: false, payload: null }, // current edu-info data
   errors: { display: false, index: -1, list: [] }, // current errors data
@@ -159,8 +160,12 @@ STORE.dispatch('CLEAR_ERROR')
 It's unlikely that any widgets will need to make use of these actions, but they are used by the [TutorialManager.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) as well as in tutorial steps (see the [Creating Tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials) wiki for more info).
 
 ```js
+// this is called by the Tutorials Sub Menu Widget (www/widgets/MenuFunctions.js)
+// used to load initial list of in-house (locally hosted) tutorials
+STORE.dispatch('TUTORIAL_DATA', data) // array of the metadata.json objects
+
 // this is called by the TutorialManager when a new tutorial is loaded
-STORE.dispatch('TUTORIAL_DATA', data) // { steps, id, editable }
+STORE.dispatch('LOAD_TUTORIALS', data) // { steps, id, editable }
 
 // to jump to a particular step
 STORE.dispatch('TUTORIAL_GOTO', 'intro') // for non-linear tutorials
