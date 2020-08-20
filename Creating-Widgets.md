@@ -83,6 +83,7 @@ class RandomColor extends Widget {
     super(opts)
     this.title = 'Random Color'
     this.key = 'random-color'
+    this.keywords = ['color', 'css', 'random', 'chance', 'rgb', 'hex', 'hsl']
     this.innerHTML = `<button>insert color</button>`
     this.$('button').onclick = () => { this.click() }
   }
@@ -99,6 +100,8 @@ class RandomColor extends Widget {
 > NOTE: Maths is one of netnet's global objects, see the Global Objects section in the [Project Architecture](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture) wiki
 
 The [WindowManager](https://github.com/netizenorg/netnet.studio/tree/master/www/js#windowmanager) handles loading all of netnet's widget classes when the page loads. In order for the WindowManager to find the widgets they need be saved in the `www/widgets` directory. The directory also has an `ExampleWidget.js` file which can be copied and used as a template or starting point. Assuming we want to WindowManager to automatically instantiate (via `LOAD_WIDGETS`) for us, we need to make sure that the class name matches the name of the file itself and we also need to make sure we define a `.key` property in our constructor.
+
+If we want this widget to show up in netnet's [SearchBar](https://github.com/netizenorg/netnet.studio/tree/master/www/js#searchbar) results then we also need to include the optional `.keywords = []` array of tags/keywords.
 
 
 ### Next: [Creating Tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials)
