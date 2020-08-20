@@ -1,15 +1,16 @@
 The [StateManager.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) class (instantiated as the global variable `STORE`) is netnet's State Managment system. It's worth noting that some parts of netnet's state are managed elsewhere. Specifically, the netitor's history (in terms of the actual code we type into it) is managed by the netitor instance `NNE`. Also, widgets && other smaller components *might* handle certain details regarding their state (like that of it's view/presentation) on their own (managed by the instances of the other Manager classes, see the [Project Architecture Wiki](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture) for more on that)
 
-## a note on the "Flux" architecture
-
-Our StateManager.js is modeled on the
-"[Flux](https://medium.com/hacking-and-gonzo/flux-vs-mvc-design-patterns-57b28c0f71b7)" state management design pattern. Managing state on large "single-page" web-apps comes with a slew of challenges (in part due to the JS and the web's "asynchronousity") which can lead to a host issues, like "race-conditions" (when call function1 returns after call to function2). There are a handful of libraries used in conjunction with popular frameworks that implement this pattern (like Redux which is often used with React, or Vuex which is used with Vue). The basic premise is this, as opposed to some traditional MVC frameworks which can often have two-way-binding between the model and the view (ex: Ember, Angular and Vue when used without Vuex), the idea behind the Flux pattern is that by imposing certain principles in the data flow (namely that it always move in one direction), state mutations become much more predictable and easier to track and debug.
-
 - [the Basics](https://github.com/netizenorg/netnet.studio/wiki/State-Management#the-basics)
 - [Dispatching Actions (ie. changing state)](https://github.com/netizenorg/netnet.studio/wiki/State-Management#dispatching-actions-ie-changing-state)
 - [Checking the Current State](https://github.com/netizenorg/netnet.studio/wiki/State-Management#checking-the-current-state)
 - [Subscribing to Changes](https://github.com/netizenorg/netnet.studio/wiki/State-Management#subscribing-to-changes)
 - [Future Thoughts](https://github.com/netizenorg/netnet.studio/wiki/State-Management#future-thoughts)
+
+
+## a note on the "Flux" architecture
+
+Our StateManager.js is modeled on the
+"[Flux](https://medium.com/hacking-and-gonzo/flux-vs-mvc-design-patterns-57b28c0f71b7)" state management design pattern. Managing state on large "single-page" web-apps comes with a slew of challenges (in part due to the JS and the web's "asynchronousity") which can lead to a host issues, like "race-conditions" (when call function1 returns after call to function2). There are a handful of libraries used in conjunction with popular frameworks that implement this pattern (like Redux which is often used with React, or Vuex which is used with Vue). The basic premise is this, as opposed to some traditional MVC frameworks which can often have two-way-binding between the model and the view (ex: Ember, Angular and Vue when used without Vuex), the idea behind the Flux pattern is that by imposing certain principles in the data flow (namely that it always move in one direction), state mutations become much more predictable and easier to track and debug.
 
 # the Basics
 
