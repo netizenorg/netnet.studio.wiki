@@ -21,6 +21,7 @@ In the root directory of a tutorial, we need to define all the meta data in a js
 
 ```json
 {
+  "main": "main.js",
   "title": "New Media Art",
   "subtitle": "understanding digital art as a metamedia",
   "author": {
@@ -29,7 +30,7 @@ In the root directory of a tutorial, we need to define all the meta data in a js
     "url": "http://nickbriz.com"
   },
   "description": "Lorem ipsum dolor sit amet",
-  "main": "main.js",
+  "keywords": ["art", "metamedia", "html"],
   "checkpoints": {
     "defining new media": "intro",
     "new media as a metamedium": "metamedia",
@@ -51,6 +52,8 @@ In the root directory of a tutorial, we need to define all the meta data in a js
 ```
 
 **main** should be a path to the js file containing our tutorial data.
+
+**keywords** is an optional array of tags/keywords used by netnet's search bar
 
 **checkpoints** is an optional object netnet uses to create the sections menu (think "table of contents" or "list of chapters"), the values for which should be id names from the associated steps (ie. where those "chapters" begin) or their index value (if the step doesn't have an id, for example in the case of linear tutorials).
 
