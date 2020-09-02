@@ -1,4 +1,4 @@
-ourThe [Convo](https://github.com/netizenorg/netnet.studio/blob/master/www/js/Convo.js) class can be used to create conversations, netnet's interactive speech bubbles.
+The [Convo](https://github.com/netizenorg/netnet.studio/blob/master/www/js/Convo.js) class can be used to create conversations, netnet's interactive speech bubbles.
 
 # Instantiating a Conversation
 
