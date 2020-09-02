@@ -1,5 +1,12 @@
 The [StateManager.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) class (instantiated as the global variable `STORE`) is netnet's State Managment system. It's worth noting that some parts of netnet's state are managed elsewhere. Specifically, the netitor's history (in terms of the actual code we type into it) is managed by the netitor instance `NNE`. Also, widgets && other smaller components *might* handle certain details regarding their state (like that of it's view/presentation) on their own (managed by the instances of the other Manager classes, see the [Project Architecture Wiki](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture) for more on that)
 
+- [the Basics](https://github.com/netizenorg/netnet.studio/wiki/State-Management#the-basics)
+- [Dispatching Actions (ie. changing state)](https://github.com/netizenorg/netnet.studio/wiki/State-Management#dispatching-actions-ie-changing-state)
+- [Checking the Current State](https://github.com/netizenorg/netnet.studio/wiki/State-Management#checking-the-current-state)
+- [Subscribing to Changes](https://github.com/netizenorg/netnet.studio/wiki/State-Management#subscribing-to-changes)
+- [Future Thoughts](https://github.com/netizenorg/netnet.studio/wiki/State-Management#future-thoughts)
+
+
 ## a note on the "Flux" architecture
 
 Our StateManager.js is modeled on the
@@ -17,6 +24,7 @@ In a nutshell, the idea is we keep netnet's high-level state in a single object,
   theme: 'dark', // netnet's current color theme
   background: false, // false means we've got a gradient bg instead of solid
   widgets: [], // widgets which have been opened during this session
+  tutorials: [], // metadata list of 'in-house' tutorials
   menu: false, // displaying main menu or not
   eduinfo: { display: false, payload: null }, // current edu-info data
   errors: { display: false, index: -1, list: [] }, // current errors data
@@ -159,8 +167,12 @@ STORE.dispatch('CLEAR_ERROR')
 It's unlikely that any widgets will need to make use of these actions, but they are used by the [TutorialManager.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) as well as in tutorial steps (see the [Creating Tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials) wiki for more info).
 
 ```js
+// this is called by the Tutorials Sub Menu Widget (www/widgets/MenuFunctions.js)
+// used to load initial list of in-house (locally hosted) tutorials
+STORE.dispatch('TUTORIAL_DATA', data) // array of the metadata.json objects
+
 // this is called by the TutorialManager when a new tutorial is loaded
-STORE.dispatch('TUTORIAL_DATA', data) // { steps, id, editable }
+STORE.dispatch('LOAD_TUTORIALS', data) // { steps, id, editable }
 
 // to jump to a particular step
 STORE.dispatch('TUTORIAL_GOTO', 'intro') // for non-linear tutorials

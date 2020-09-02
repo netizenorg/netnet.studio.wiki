@@ -1,8 +1,4 @@
-Within the context of netnet.stuio, a "tutorial" is a directory which consists of a `metadata.json` file, as well as a JavaScript file with the tutorial's content (the "steps" and any necessary widgets) as well as any other accompanying assets (images, videos, etc).
-
-netnet's [TutorialManager.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) (instantiated globally in [main.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/main.js) as `NNT`) is responsible for much of the internal tutorial logic.
-
-It can load tutorial data by passing a tutorial name (or URL) into it's `.load()` method, for example:
+Within the context of netnet.stuio, a "tutorial" is a directory which consists of a `metadata.json` file, as well as a JavaScript file with the tutorial's content (the "steps" and any necessary widgets) as well as any other accompanying assets (images, videos, etc). netnet's [TutorialManager.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) (instantiated globally in [main.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/main.js) as `NNT`) is responsible for much of the internal tutorial logic. It can load tutorial data by passing a tutorial name (or URL) into it's `.load()` method, for example:
 ```js
 // loading an internal tutorial
 NNT.load('example')
@@ -13,6 +9,11 @@ NNT.load(url)
 ```
 It can also launch a tutorial on page load by passing netnet a `tutorial` URL parameter, ex: `http://netnet.studio/?tutorial=name-or-url`.
 
+- [metadata.json](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials#metadata)
+- [main js file](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials#main-js-file)
+  - [linear tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials#linear-tutorials)
+  - [using widgets](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials#using-widgets)
+  - [non-linear tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials#non-linear-tutorials)
 
 # metadata
 
@@ -20,6 +21,7 @@ In the root directory of a tutorial, we need to define all the meta data in a js
 
 ```json
 {
+  "main": "main.js",
   "title": "New Media Art",
   "subtitle": "understanding digital art as a metamedia",
   "author": {
@@ -28,7 +30,7 @@ In the root directory of a tutorial, we need to define all the meta data in a js
     "url": "http://nickbriz.com"
   },
   "description": "Lorem ipsum dolor sit amet",
-  "main": "main.js",
+  "keywords": ["art", "metamedia", "html"],
   "checkpoints": {
     "defining new media": "intro",
     "new media as a metamedium": "metamedia",
@@ -50,6 +52,8 @@ In the root directory of a tutorial, we need to define all the meta data in a js
 ```
 
 **main** should be a path to the js file containing our tutorial data.
+
+**keywords** is an optional array of tags/keywords used by netnet's search bar
 
 **checkpoints** is an optional object netnet uses to create the sections menu (think "table of contents" or "list of chapters"), the values for which should be id names from the associated steps (ie. where those "chapters" begin) or their index value (if the step doesn't have an id, for example in the case of linear tutorials).
 
