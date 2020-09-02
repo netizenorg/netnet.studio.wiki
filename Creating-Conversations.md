@@ -110,6 +110,7 @@ window.convos['directory-name'] = (self) => {
 }
 ```
 
+## Instantiating Conversation Data
 
 The convos property should have the same name as the folder we created for this file. It's value should be a function which returns the scope, or really any value, passed into it when called. For example, saying your crating a conversation inside of a new Widget class. You would do something like this in the constructor:
 ```js
