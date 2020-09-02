@@ -44,6 +44,7 @@ NNE.on('cursor-activity', (e) => { /* handle netitor cursor changes */ })
 NNE.on('edu-info', (e) => { /* handle netitor edu info messages */ })
 
 window.addEventListener('DOMContentLoaded', (e) => {/* on load logic */})
+window.addEventListener('resize', (e) => {/* on load logic */})
 window.addEventListener('keydown', (e) => {/* shortcut keys */})
 ```
 
@@ -56,5 +57,10 @@ It's worth mentioning that in addition to these global variables there are a few
 - [Maths](https://github.com/nbriz/Maths) a simple JS class with static math functions not included in the JS standard library `Math` object.
 - [Colors](https://github.com/nbriz/Color) a simple JS class with static functions for doing different color maths, like converting a hex color value into an hsl string and vice-versa.
 - [Averigua](https://github.com/nbriz/Averigua) a simple JS class that checks for all sorts of things, like the type of browser the user is using, whether it's mobile or not, font support, audio support, etc.
+
+As well as...
+
+- [window.utils](https://github.com/netizenorg/netnet.studio/blob/master/www/js/utils.js) which is a collection of utility functions shared by various other files in `www/js`
+- [window.greetings](https://github.com/netizenorg/netnet.studio/blob/master/www/js/greetings.js) which is all the logic related to the initial loading screen and the initial conversation with netnet.
 
 ### Next: [State Management](https://github.com/netizenorg/netnet.studio/wiki/State-Management)

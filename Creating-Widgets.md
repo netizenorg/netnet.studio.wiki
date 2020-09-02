@@ -1,5 +1,7 @@
 
-Widgets are multi-purpose independent windows. They can be used during tutorials to open up other media types (images, videos, gifs, audio, texts, 3D objects, etc). Widgets can also be their own miscellaneous utilities. For example we could create a widget that explains some concept using interactive graphics. Widgets can also be GUIs that interact with the netitor, for example a CSS generator that outputs to the line where the user's cursor is currently positioned. The sky's the limit!
+
+
+Widgets are multi-purpose independent windows. These are essentially netnet.studio **"addons"** or **"plugins."** They can be used during tutorials to open up other media types (images, videos, gifs, audio, texts, 3D objects, etc). Widgets can also be their own miscellaneous utilities. For example we could create a widget that explains some concept using interactive graphics. Widgets can also be GUIs that interact with the netitor, for example a CSS generator that outputs to the line where the user's cursor is currently positioned. The sky's the limit!
 
 ![netnet widgets](widgets.gif)
 
@@ -21,15 +23,15 @@ Widgets are resizable by default (the users can click and drag the bottom right 
 If we'd like to instantiate the widget at a particular location and/or at a particular size we can use these optional properties:
 ```js
 const w = new Widget({
-  title: 'settings',  // optional
-  innerHTML: element, // optional
-  x: 20,              // optional
-  y: 20,              // optional
-  z: 100,             // optional (keep z index between 100 and 200)
+  title: 'settings',  // required
+  innerHTML: element, // optional html string or HTMLElement
+  resizable: true,    // optional (allow user to resize)
+  listed: true,       // optional (allow user to star/display in Widgets Menu?)
+  left: 20,           // optional
+  top: 20,            // optional
+  zIndex: 100,        // optional (make sure it's always between 100 && 200)
   width: 500,         // optional
-  height: 500,        // optional
-  resizable: true,    // optional (should user be allowed to resize)
-  listed: false       // optional (should it appear in Widgets Menu)
+  height: 500         // optional
 })
 ```
 We can pass these properties a number or a CSS string, like `x: '50vw'` and `width: '100%'` and `y: '100px'`.
@@ -41,23 +43,43 @@ All the properties passed in the constructor's options argument can also be acce
 w.title = 'layout settings'
 w.innerHTML = '<h1>these are the options</h1>'
 
-w.x = innerWidth / 2
-w.y = '50vh'
-w.z = 101
-w.width = '100%'
-w.height = '1080px'
-w.resizable = false
-w.listed = true
+w.left = innerWidth / 2
+w.top =  '50vh'
+w.bottom = 20
+w.right =  '50vh'
+w.zIndex = 100
+w.width = '50vw'
+w.height = '50vh'
+
+w.opened // read only property, returns true/false
 ```
 
 ## Widget Methods
 
-It's important to note that instantiating the widget creates it in memory, but it does not visually present it to the user. In order to display the widget we need to use the instance's `.open()` method. There's also the `.close()` method for hiding the widget (while maintaining it in memory) as well as methods for resizing and positioning:
+It's important to note that instantiating the widget creates it in memory, but it does not visually present it to the user. In order to display the widget we need to use the instance's `.open()` method. There's also the `.close()` method for hiding the widget (while maintaining it in memory)
 ```js
-w.position(x, y, z)     // update position
-w.resize(width, height) // update size
-w.open()                // display
-w.close()               // hide
+w.open()   // display
+w.close()  // hide
+```
+
+There are also a couple methods for positioning the Widget `recenter()` which returns the widget to it's default position at the center the window, and `update(cssObj, transitionTime)` which animates a move/tween from the current position to the position object passed as the first argument.
+```js
+w.recenter() // recenters the widget
+
+// when using update() to position the widget (left/right/top/bottom)
+// you must pass number values (not strings), for example:
+w.update({ top: 29, right: 20 }, 500)
+```
+
+You can also attach events to the Widget's open/close event using the `on()` method:
+```js
+// to create event listeners
+w.on('open', () => {
+  // do a thing right after the widget opens
+})
+w.on('close', () => {
+  // do a thing right after the widget closes
+})
 ```
 
 # Instantiating Widgets
@@ -81,8 +103,10 @@ The basic widget class is great for doing things like loading up images or video
 class RandomColor extends Widget {
   constructor (opts) {
     super(opts)
-    this.title = 'Random Color'
     this.key = 'random-color'
+    this.keywords = ['rgb', 'colour', 'chance']
+
+    this.title = 'Random Color'
     this.innerHTML = `<button>insert color</button>`
     this.$('button').onclick = () => { this.click() }
   }
@@ -101,4 +125,8 @@ class RandomColor extends Widget {
 The [WindowManager](https://github.com/netizenorg/netnet.studio/tree/master/www/js#windowmanager) handles loading all of netnet's widget classes when the page loads. In order for the WindowManager to find the widgets they need be saved in the `www/widgets` directory. The directory also has an `ExampleWidget.js` file which can be copied and used as a template or starting point. Assuming we want to WindowManager to automatically instantiate (via `LOAD_WIDGETS`) for us, we need to make sure that the class name matches the name of the file itself and we also need to make sure we define a `.key` property in our constructor.
 
 
-### Next: [Creating Tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials)
+# Conversations
+
+The next section explains how to use the [Convo](https://github.com/netizenorg/netnet.studio/blob/master/www/js/Convo.js) class to create conversations, netnet's interactive speech bubbles.
+
+### Next: [Creating Conversations](https://github.com/netizenorg/netnet.studio/wiki/Creating-Conversations)

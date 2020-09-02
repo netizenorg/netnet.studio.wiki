@@ -1,8 +1,10 @@
 Welcome to the netnet.studio wiki!
 
-# Setup
+# Setup Local Development Environment
 
-netnet.studio is almost entirely a client-side application, but there is a tiny bit of server side logic and I imagine we might want to add some more later, like GitHub integration (maybe also some sockets for realtime collaborative editing?). For this reason we need to have [nodejs](https://nodejs.org/en/) installed (to run the server and download dependencies) as well as [git](https://git-scm.com/). Once we've cloned the repo locally for development we need to download the dependencies:
+netnet.studio is almost entirely a client-side application, but there is some server side logic. For this reason we need to have [nodejs](https://nodejs.org/en/) installed (to run the server and download dependencies) as well as [git](https://git-scm.com/).
+
+1. First, clone the repo and install dependencies:
 
 ```
 git clone https://github.com/netizenorg/netnet.studio.git
@@ -10,12 +12,20 @@ cd netnet.studio
 npm install
 ```
 
-Then you'll need to create the `.env` file by running
+2. Then you'll need to create the `.env` file by running:
 ```
 npm run env-file
 ```
 
-# Development
+3. (optional) If you want to test the GitHub functionality (have netnet save/open projects to/from your GitHub account for you), you'll have to follow these steps to [create your own GitHub OAuth credentials](https://docs.github.com/en/developers/apps/creating-an-oauth-app). for **Homepage URL** enter `http://localhost:8001` for **Authorization callback URL** enter `http://localhost:8001/user/signin/callback`. then copy and paste your **Client ID** and **Client Secret** into the `.env` style created in step 2.
+```
+PORT = 8001
+GITHUB_CLIENT_ID = YOUR_CLIENT_ID_HERE
+GITHUB_CLIENT_SECRET = YOUR_CLIENT_SECRET_
+TOKEN_PASSWORD = MAKE_UP_SOME_RANDOM_PASSWORD_HERE
+```
+
+# Development Flow
 
 To run the server:
 ```
@@ -31,7 +41,8 @@ But that can get annoying, so it's better to just install a [standard plugin](ht
 
 # Details
 
-- ## [Project Architecture](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture)
-- ## [State Management](https://github.com/netizenorg/netnet.studio/wiki/State-Management)
-- ## [Creating Widgets](https://github.com/netizenorg/netnet.studio/wiki/Creating-Widgets)
+- ## [Project Architecture](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture) (how stuff's organized)
+- ## [Creating Widgets](https://github.com/netizenorg/netnet.studio/wiki/Creating-Widgets) (new functionality add-ons/plugins)
+- ## [Creating Convos](https://github.com/netizenorg/netnet.studio/wiki/Creating-Widgets) (netnet's dialogue menus)
 - ## [Creating Tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials)
+- ## [State Management](https://github.com/netizenorg/netnet.studio/wiki/State-Management) (dispatching and listening to "actions")
