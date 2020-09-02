@@ -104,13 +104,9 @@ class RandomColor extends Widget {
   constructor (opts) {
     super(opts)
     this.key = 'random-color'
-<<<<<<< HEAD
     this.keywords = ['rgb', 'colour', 'chance']
 
     this.title = 'Random Color'
-=======
-    this.keywords = ['color', 'css', 'random', 'chance', 'rgb', 'hex', 'hsl']
->>>>>>> 1562eb8f7f1d3f8a6365eeddd7c9822f846b76bc
     this.innerHTML = `<button>insert color</button>`
     this.$('button').onclick = () => { this.click() }
   }

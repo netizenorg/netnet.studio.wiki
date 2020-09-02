@@ -231,3 +231,6 @@ What if we want to have a non-linear conversation with netnet? Where the user's 
 ![netnet dialogue](dialogue-array4.gif)
 
 **TODO: add hyper video tutorial functionality**
+
+
+### Next: [State Management](https://github.com/netizenorg/netnet.studio/wiki/State-Management)

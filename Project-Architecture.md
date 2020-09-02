@@ -63,4 +63,4 @@ As well as...
 - [window.utils](https://github.com/netizenorg/netnet.studio/blob/master/www/js/utils.js) which is a collection of utility functions shared by various other files in `www/js`
 - [window.greetings](https://github.com/netizenorg/netnet.studio/blob/master/www/js/greetings.js) which is all the logic related to the initial loading screen and the initial conversation with netnet.
 
-### Next: [State Management](https://github.com/netizenorg/netnet.studio/wiki/State-Management)
+### Next: [Creating Widgets](https://github.com/netizenorg/netnet.studio/wiki/Creating-Widgets)
