@@ -53,33 +53,25 @@ We can optionally create our own 'options' (the buttons which appear bellow the 
 ```
 If we create an Array of content objects then we can jump from one to the other by using the `goTo('some-id')` method and passing the `id` of the content object to switch to when the user clicks that option.
 ```js
-window.convos['directory-name'] = (self) => {
-  return {
-    'first-convo': [{
-      content: 'Oh <b>hello!</b>',
-      options: {
-        'oh hi': (e) => e.goTo('good-bye')
-      }
-    }, {
-      id: 'good-bye',
-      content: '<b>bye bye now</b',
-      options: {
-        'bye bye': (e) => e.hide()
-      },
-    }]
+new Convo([{
+  content: 'Oh <b>hello!</b>',
+  options: {
+    'oh hi': (e) => e.goTo('good-bye')
   }
-}
+}, {
+  id: 'good-bye',
+  content: '<b>bye bye now</b',
+  options: {
+    'bye bye': (e) => e.hide()
+  },
+}])
 ```
 We can also create an Array of content objects without id's or options and the Convo will automatically create **next** and **previous** buttons:
 ```js
-window.convos['directory-name'] = (self) => {
-  return {
-    'first-convo': [
-      { content: 'Oh <b>hello!</b>' },
-      { content: '<b>bye bye now</b>' }
-    ]
-  }
-}
+new Convo([
+  { content: 'Oh <b>hello!</b>' },
+  { content: '<b>bye bye now</b>' }
+])
 ```
 
 # A Conversation in Practice
@@ -98,6 +90,27 @@ window.convos['directory-name'] = (self) => {
   }
 }
 ```
+for example:
+```js
+window.convos['directory-name'] = (self) => {
+  return {
+    'first-convo': [{
+      content: 'Oh <b>hello!</b>',
+      options: {
+        'oh hi': (e) => e.goTo('good-bye')
+      }
+    }, {
+      id: 'good-bye',
+      content: '<b>bye bye now</b',
+      options: {
+        'bye bye': (e) => e.hide()
+      },
+    }]
+  }
+}
+```
+
+
 The convos property should have the same name as the folder we created for this file. It's value should be a function which returns the scope, or really any value, passed into it when called. For example, saying your crating a conversation inside of a new Widget class. You would do something like this in the constructor:
 ```js
 // inside a widget's constructor
