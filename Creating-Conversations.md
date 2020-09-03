@@ -28,6 +28,7 @@ A **Content Object** looks very similar to those created for Tutorials. At the v
 It could also contain the following optional properties:
 ```js
 {
+  before: () => {/* function to call before text bubble appears */},
   content: 'Oh <b>hello!</b>',
   code: '<h1>code to be injected into netitor at this step</h1>',
   edit: false, // should netitor be editable during this step
@@ -40,6 +41,7 @@ It could also contain the following optional properties:
   },
   layout: 'dock-left', // change layout when bubble appears
   opacity: 0.5, // change opacity when bubble appears
+  after: () => {/* function to call after text bubble appears */},
 }
 ```
 We can optionally create our own 'options' (the buttons which appear bellow the text bubble)
