@@ -4,7 +4,7 @@ Welcome netizens to the netnet.studio wiki! Here you'll find guides to contribut
 
 # General Stuff
 
-- [Setting up a local environment](Setting-Up-The-Repo-Locally.md): how to setup the repo and run the server locally, as well as some general development notes.
+- [Setting up a local environment](Setting-Up-The-Repo-Locally): how to setup the repo and run the server locally, as well as some general development notes.
 - [Project Architecture](Project-Architecture.md): overview on how the code in this repo is organized and our thoughts behind it.
 
 # Specific Stuff
