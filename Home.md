@@ -5,10 +5,10 @@ Welcome netizens to the netnet.studio wiki! Here you'll find guides to contribut
 # General Stuff
 
 - [Setting up a local environment](Setting-Up-The-Repo-Locally): how to setup the repo and run the server locally, as well as some general development notes.
-- [Project Architecture](Project-Architecture.md): overview on how the code in this repo is organized and our thoughts behind it.
+- [Project Architecture](Project-Architecture): overview on how the code in this repo is organized and our thoughts behind it.
 
 # Specific Stuff
 
-- [Creating Dialogue](Editing-Dialogue.md): netnet's dialogue system is what handles it's text bubbles that show up when interacting with netnet. this doc explains how it works, how to edit dialogue (to fixing grammar or spelling for example) and how to create new dialogue (to accompany a widget for example).
-- [Creating Widgets](Creating-Widgets.md): netnet's widget system is used to create all the various windows that pop up, from information boxes like the privacy policy to full blown code generators like the color widget.
+- [Creating Dialogue](Editing-Dialogue): netnet's dialogue system is what handles it's text bubbles that show up when interacting with netnet. this doc explains how it works, how to edit dialogue (to fixing grammar or spelling for example) and how to create new dialogue (to accompany a widget for example).
+- [Creating Widgets](Creating-Widgets): netnet's widget system is used to create all the various windows that pop up, from information boxes like the privacy policy to full blown code generators like the color widget.
 - Creating Tutorials

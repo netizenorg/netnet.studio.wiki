@@ -45,4 +45,4 @@ npm run update-netitor
 
 ### GitHub Integration
 
-netnet allows its netizens to open any of their GitHub repos (assuming they're web projects) in the studio as well as save (commit, push, etc) changes they make in the studio back to their GitHub accounts. If you want to test this functionality locally and/or work on any aspects of the code base that deals with it, you'll need to [generate some GitHub credentials](GitHub-Integration.md). If you don't plan on testing this functionality locally, then you don't want to worry about this.
+netnet allows its netizens to open any of their GitHub repos (assuming they're web projects) in the studio as well as save (commit, push, etc) changes they make in the studio back to their GitHub accounts. If you want to test this functionality locally and/or work on any aspects of the code base that deals with it, you'll need to [generate some GitHub credentials](GitHub-Integration). If you don't plan on testing this functionality locally, then you don't want to worry about this.

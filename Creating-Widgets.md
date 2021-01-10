@@ -4,7 +4,7 @@
 
 Widgets are multi-purpose independent windows. These are essentially netnet.studio **"addons"** or **"plugins."** They can be used during tutorials to open up other media types (images, videos, gifs, audio, texts, 3D objects, etc). Widgets can also be their own miscellaneous utilities. For example we could create a widget that explains some concept using interactive graphics. Widgets can also be GUIs that interact with the netitor, for example a widget that generates snippets of CSS code. The sky's the limit!
 
-The docs below explain how to use netnet's widget system for creating all sorts of custom widgets. For a rundown on some of netnet's core widgets refer to the widget section of the [Project-Architecture](Project-Architecture.md#widgets) doc.
+The docs below explain how to use netnet's widget system for creating all sorts of custom widgets. For a rundown on some of netnet's core widgets refer to the widget section of the [Project-Architecture](Project-Architecture#widgets) doc.
 
 - [The Widget System](#system)
 - [Creating a Simple Widget](#simple)
@@ -202,7 +202,7 @@ The reason the widget system also instantiates it automatically is because the d
 static get skipAutoInstantiation () { return true }
 ```
 
-### [Example Widget Template](https://github.com/netizenorg/netnet.studio/blob/dev/www/widgets/ExampleWidget.js) 
+### [Example Widget Template](https://github.com/netizenorg/netnet.studio/blob/dev/www/widgets/ExampleWidget.js)
 
 Check out the [ExampleWidget](https://github.com/netizenorg/netnet.studio/blob/dev/www/widgets/ExampleWidget.js) for other things you might want to consider when creating a custom widget. It also serves as a nice template you can duplicate to create your own custom widget from.
 

@@ -49,7 +49,7 @@ search-bar.css        # styles for netnet's serach bar
 styles.css            # MAIN STYLESHEET
 ```
 
-As mentioned in the [Setting up a local environment](Setting-Up-The-Repo-Locally.md) doc, when writing any CSS, we're doing our best to stick to [BEM](http://getbem.com/introduction/), refer to this post on [CSS-Tricks](https://css-tricks.com/bem-101/) for a general introduction.
+As mentioned in the [Setting up a local environment](Setting-Up-The-Repo-Locally) doc, when writing any CSS, we're doing our best to stick to [BEM](http://getbem.com/introduction/), refer to this post on [CSS-Tricks](https://css-tricks.com/bem-101/) for a general introduction.
 
 ### main styles
 
@@ -68,8 +68,8 @@ Every widget you encounter in netnet is either an instance of the base Widget cl
 # <a id="js"></a>The Logic (JavaScript)
 
 At the moment, we haven't found the need to minify, bundle or otherwise obfuscate any of the JavaScript code in this project. We hope to keep it that way, we prefer it when we can **view-source** on a website and read through the code to understand what's going on. All the client-side JavaScript code can be found in the following directories:
-  - **[www/convos](https://github.com/netizenorg/netnet.studio/tree/dev/www/convos)**: This is where we keep the logic and text for various "dialogues" you can have with netnet. For more on how this system works see the [Creating Dialogue](Editing-Dialogue.md) doc.
-  - **[www/widgets](https://github.com/netizenorg/netnet.studio/tree/dev/www/widgets)**: this is where all the custom widgets (which extend the base Widget class) are kept. For more on how the Widget system works see the [Creating Widgets](Creating-Widgets.md) doc.
+  - **[www/convos](https://github.com/netizenorg/netnet.studio/tree/dev/www/convos)**: This is where we keep the logic and text for various "dialogues" you can have with netnet. For more on how this system works see the [Creating Dialogue](Editing-Dialogue) doc.
+  - **[www/widgets](https://github.com/netizenorg/netnet.studio/tree/dev/www/widgets)**: this is where all the custom widgets (which extend the base Widget class) are kept. For more on how the Widget system works see the [Creating Widgets](Creating-Widgets) doc.
   - **[www/js](https://github.com/netizenorg/netnet.studio/tree/dev/www/js)**: this is where all the core JavaScript lives, which breaks down as follows:
 
 ```
@@ -100,11 +100,11 @@ There are a few global variables used throughout the project by various files:
 
 - **NNW**: this is the instance of [NetNet.js](https://github.com/netizenorg/netnet.studio/blob/dev/www/js/NetNet.js), which essentially *is* netnet (or the netnet window). You can use this global object to access the instance of netnet's menu ([Menu.js](https://github.com/netizenorg/netnet.studio/blob/dev/www/js/Menu.js)) via `NNW.menu` as well as netnet's search bar ([SearchBar.js](https://github.com/netizenorg/netnet.studio/blob/dev/www/js/SearchBar.js)) via `NNW.menu.searchbar`
 
-- **WIDGETS**: netnet's widget system, For more on how the Widget system works see the [Creating Widgets](Creating-Widgets.md) doc.
+- **WIDGETS**: netnet's widget system, For more on how the Widget system works see the [Creating Widgets](Creating-Widgets) doc.
 
-- **CONVOS**: the conversations currently loaded into netnet's dialogue system. For more on how this system works see the [Creating Dialogue](Editing-Dialogue.md) doc.
+- **CONVOS**: the conversations currently loaded into netnet's dialogue system. For more on how this system works see the [Creating Dialogue](Editing-Dialogue) doc.
 
-- **utils**: the [utils.js](https://github.com/netizenorg/netnet.studio/blob/dev/www/js/utils.js) contains a collection of utility functions shared by various other files throughout the project. For more on these helper functions see the [Helpers](Helpers.md) doc.
+- **utils**: the [utils.js](https://github.com/netizenorg/netnet.studio/blob/dev/www/js/utils.js) contains a collection of utility functions shared by various other files throughout the project. For more on these helper functions see the [Helpers](Helpers) doc.
 
 - **Maths**: a simple JS class with static math functions not included in JavaScript's standard library `Math` object. This is maintained in a separate repo: [Maths.js](https://github.com/nbriz/Maths)
 
