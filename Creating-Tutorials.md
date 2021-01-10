@@ -1,3 +1,6 @@
+**NOTE: OUTDATED ---- NEEDS UPDATING ONCE THIS SECTION HAS BEEN REFACTORED**
+
+
 Within the context of netnet.stuio, a "tutorial" is a directory which consists of a `metadata.json` file, as well as a JavaScript file with the tutorial's content (the "steps" and any necessary widgets) as well as any other accompanying assets (images, videos, etc). netnet's [TutorialManager.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) (instantiated globally in [main.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/main.js) as `NNT`) is responsible for much of the internal tutorial logic. It can load tutorial data by passing a tutorial name (or URL) into it's `.load()` method, for example:
 ```js
 // loading an internal tutorial

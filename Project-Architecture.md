@@ -1,66 +1,113 @@
-![netnet](netnet.png)
+# netnet.studio Project Architecture
 
-# The View (HTML/CSS)
+netnet.studio is a "Single Page Application" (SPA), but unlike most modern SPA's which are developed using front end frameworks for creating SPA's (React, Vue, Angular, etc) netnet.studio is vanilla HTML/CSS/JS (...for now anyways, let's see how this *develops*). At the moment, we haven't found the need to minify, bundle or otherwise obfuscate any of the code in this project. We hope to keep it that way, we prefer it when we can **view-source** on a website and read through the code to understand what's going on.
 
-netnet.studio is a "Single Page Application" (SPA), but unlike most modern SPA's which are developed using front end frameworks for creating SPA's (React, Vue, Angular, etc) netnet.studio is vanilla HTML/CSS/JS (...for now anyways, let's see how this *develops*). The literal "single page" is [www/index.html](https://github.com/netizenorg/netnet.studio/blob/master/www/index.html), the `www` folder also contains directories for `css`, `images` and `js`. The index page's HTML structure is simply:
+(*with the exception of a couple of dependencies: our [Netitor](https://github.com/netizenorg/netitor) library, [Fuse.js](https://fusejs.io/) the third party library which handle's netnet's "fuzzy" search and [highlight.js](https://highlightjs.org/) the third party library we're using to style our custom `<code-example>` element so that it's syntax highlighting matches netnet's as closely as possible*)
+
+- [The Structure (HTML)](#html)
+- [The Style (CSS)](#css)
+- [The Logic (JavaScript)](#js)
+
+# <a id="html"></a>The Structure (HTML)
+
+The literal "single page" in this SPA is [www/index.html](https://github.com/netizenorg/netnet.studio/blob/dev/www/index.html). Apart from the standard meta data in the head, the link element used to include netnet's CSS files and the script elements used to include netnet's JavaScript files, the index page's HTML structure is simply:
 
 ```html
+<section id="loader">
+  <div>&lt;!-- loading (◕ ◞ ◕) &lt;BETA-2.0&gt; --&gt;</div>
+</section>
+
 <section id="netnet">
   <div id="nn-output"></div>
   <div id="nn-window">
-    <canvas id="nn-bg-canvas"></canvas>
-    <div id="nn-menu"></div>
     <div id="nn-editor"></div>
   </div>
 </section>
 ```
 
-The global styles for all the above elements (as well as elements which can later be instantiated like TextBubbles and Widgets) can be found in [www/css/styles.css](https://github.com/netizenorg/netnet.studio/blob/master/www/css/styles.css) as you would expect.
+**&lt;section id="loader"&gt;**: The load screen which disappears once everything is loaded and netnet is ready.
 
-## `<div id="nn-output">`
+**&lt;div id="nn-output"&gt;**: The parent `<section id="netnet">` element contains two children, the first of which is the `<div id="nn-output">`. netnet's code editor is an instance of netizen's [netitor](https://github.com/netizenorg/netitor) which can (optionally) render the output of it's code into an  `<iframe>`, this `<div id="nn-output">` is the parent element for that `<iframe>`.
 
-The parent `<section id="netnet">` element contains two children, the first of which is the `<div id="nn-output">`. netnet's code editor is an instance of netizen's [netitor](https://github.com/netizenorg/netitor) which can (optionally) render the output of it's code into an  `<iframe>`, this `<div id="nn-output">` is the parent element for that `<iframe>`.
-
-## `<div id="nn-window">`
-The second child inside `<section id="netnet">` is the `<div id="nn-window">`, this is netnet's main "window". It contains 3 children, the `<canvas id="nn-bg-canvas">` which is the windows background (the gradient that follows your cursor), the `<div id="nn-menu">` the top horizontal bar which includes netnet's face (ie. the menu/dialogue system) and lastly the `<div id="nn-editor"></div>` which is where the instance of the [netitor](https://github.com/netizenorg/netitor) (netizen's code editor) goes.
+**&lt;div id="nn-window"&gt;**: The second child inside `<section id="netnet">` is the `<div id="nn-window">`, this is netnet's main "window". It contains 1 child, the `<div id="nn-editor"></div>` which is where the instance of the [netitor](https://github.com/netizenorg/netitor) (netizen's code editor) goes.
 
 
-# The Logic (JavaScript)
+# <a id="css"></a>The Style (CSS)
 
-The main JavaScript file is [www/js/main.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/main.js), this file does a couple of things. First, it creates instances of the global variables:
+As is customary among netizens who hand craft their homepages, our `index.html` is accompanied by an [images](https://github.com/netizenorg/netnet.studio/tree/dev/www/images) folder and a [css](https://github.com/netizenorg/netnet.studio/tree/dev/www/css) folder. The images directory contains all our graphics, including [menu icons](https://github.com/netizenorg/netnet.studio/tree/dev/www/images/menu) and all the svg files that make up [netnet's face](https://github.com/netizenorg/netnet.studio/tree/dev/www/images/faces). The css directory breaks down as follows:
 
-```js
-const STORE = new StateManager()
-const NNE = new Netitor({ /* configuration details */})
-window.NNT = new TutorialManager()
-window.NNW = new WindowManager()
-window.NNM = new MenuManager()
 ```
-Then it set's up the event listeners, both for the netitor events as well as global window events.
+/fonts                # all the fonts we're using
+/libs                 # defaults styles used by <code-example> custom element
+text-bubbles.css      # styles for the <text-bubble> custom element
 
-```js
-NNE.on('lint-error', (e) => { /* handle netitor errors messages */ })
-NNE.on('cursor-activity', (e) => { /* handle netitor cursor changes */ })
-NNE.on('edu-info', (e) => { /* handle netitor edu info messages */ })
+widget-styles.css     # styles for base Widget class
+hvp-ui.css            # styles for the hyper video player widget
+reference-widget.css  # styles for the HTML/CSS/JSReference widgets
 
-window.addEventListener('DOMContentLoaded', (e) => {/* on load logic */})
-window.addEventListener('resize', (e) => {/* on load logic */})
-window.addEventListener('keydown', (e) => {/* shortcut keys */})
+search-bar.css        # styles for netnet's serach bar
+styles.css            # MAIN STYLESHEET
 ```
 
-If you want a deeper dive into how the instances of the different classes above work check out the [README](https://github.com/netizenorg/netnet.studio/blob/master/www/js/) in the repo's `wwww/js` directory.
+As mentioned in the [Setting up a local environment](Setting-Up-The-Repo-Locally.md) doc, when writing any CSS, we're doing our best to stick to [BEM](http://getbem.com/introduction/), refer to this post on [CSS-Tricks](https://css-tricks.com/bem-101/) for a general introduction.
 
-## Global Objects
+### main styles
 
-It's worth mentioning that in addition to these global variables there are a few global utility objects loaded into netnet (which we can see included in the list of `<script>` tags at the bottom of netnet's [www/indext.html](https://github.com/netizenorg/netnet.studio/blob/master/www/index.html) page) these are:
+The [www/css/styles.css](https://github.com/netizenorg/netnet.studio/blob/dev/www/css/styles.css) contains the project's main global styles. This includes styles for all the main HTML elements (mentioned in the HTML section above) as well as importing fonts `@font-face` and setting a handful of CSS variables (defined in the `:root` rule) used throughout the project. **NOTE:** css variables can be referenced by any CSS code by using the CSS function `var()` for example `color: var(--fg-color);`, but when we need to reference one of these variables in JavaScript we use our `utils.getVal('--fg-color')` method (more on the global **utils** object below).
 
-- [Maths](https://github.com/nbriz/Maths) a simple JS class with static math functions not included in the JS standard library `Math` object.
-- [Colors](https://github.com/nbriz/Color) a simple JS class with static functions for doing different color maths, like converting a hex color value into an hsl string and vice-versa.
-- [Averigua](https://github.com/nbriz/Averigua) a simple JS class that checks for all sorts of things, like the type of browser the user is using, whether it's mobile or not, font support, audio support, etc.
+### custom element styles
 
-As well as...
+We've created a few [custom elements](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) used throughout the project, for the most part their styles are included in their `this.innerHTML` template strings, with a couple of exceptions:
+  - **&lt;code-example&gt;**: we're using a library called [highlight.js](https://highlightjs.org/) to style this element, so that the code snippets shared in these examples match the syntax highlighting in netnet's editor as closely as possible. The default stylesheet for this library is found in the [www/css/libs/](https://github.com/netizenorg/netnet.studio/tree/dev/www/css/libs) folder.
+  - **&lt;text-bubble&gt;**: the custom element used to created netnet's text bubble's has got quite a lot of CSS associated with it, so rather than including these styles in the custom element's `this.innerHTML` template strings (like the others) we've pulled these out into their own stylesheet [text-bubbles.css](https://github.com/netizenorg/netnet.studio/blob/dev/www/css/text-bubbles.css).
 
-- [window.utils](https://github.com/netizenorg/netnet.studio/blob/master/www/js/utils.js) which is a collection of utility functions shared by various other files in `www/js`
-- [window.greetings](https://github.com/netizenorg/netnet.studio/blob/master/www/js/greetings.js) which is all the logic related to the initial loading screen and the initial conversation with netnet.
+### widget styles
 
-### Next: [Creating Widgets](https://github.com/netizenorg/netnet.studio/wiki/Creating-Widgets)
+Every widget you encounter in netnet is either an instance of the base Widget class (more on that below) or some other Widget extended from this base class. The [widget-styles.css](https://github.com/netizenorg/netnet.studio/blob/dev/www/css/widget-styles.css) is the stylesheet for this base Widget class and thus applies to every widget. Widget's can of course contain their own specific styles, these are either defined in their their `this.innerHTML` template strings or in a separate stylesheet. At the moment there are two *types* of widgets that have their own stylesheets, the HyperVideoPlayer [www/css/hvp-ui.css](hhttps://github.com/netizenorg/netnet.studio/blob/dev/www/css/hvp-ui.css) and the reference widgets (HTMLReference, CSSReference and JSReference) [www/css/reference-widgets.css](https://github.com/netizenorg/netnet.studio/blob/dev/www/css/reference-widget.css).
+
+# <a id="js"></a>The Logic (JavaScript)
+
+At the moment, we haven't found the need to minify, bundle or otherwise obfuscate any of the JavaScript code in this project. We hope to keep it that way, we prefer it when we can **view-source** on a website and read through the code to understand what's going on. All the client-side JavaScript code can be found in the following directories:
+  - **[www/convos](https://github.com/netizenorg/netnet.studio/tree/dev/www/convos)**: This is where we keep the logic and text for various "dialogues" you can have with netnet. For more on how this system works see the [Creating Dialogue](Editing-Dialogue.md) doc.
+  - **[www/widgets](https://github.com/netizenorg/netnet.studio/tree/dev/www/widgets)**: this is where all the custom widgets (which extend the base Widget class) are kept. For more on how the Widget system works see the [Creating Widgets](Creating-Widgets.md) doc.
+  - **[www/js](https://github.com/netizenorg/netnet.studio/tree/dev/www/js)**: this is where all the core JavaScript lives, which breaks down as follows:
+
+```
+/custom-elements  # all our custom HTML elements
+/libs             # a couple of third party libraries
+
+Convos.js         # the convo system, see Editing-Dialogue.md
+Widget.js         # the base widget class, see reating-Widgets.md
+
+SearchBar.js      # netnet's search bar
+Menu.js           # netnet's menu
+NetNet.js         # netnet itself
+
+utils.js          # global utility object
+main.js           # the main js file (see below)
+```
+
+#### main.js
+
+The main JavaScript file is [www/js/main.js](https://github.com/netizenorg/netnet.studio/blob/dev/www/js/main.js), and handles: setting up all the main event listeners, loading everything that needs to be loaded when you first arrive at the studio and setting up a couple of the global variables `NNW`, the instance of `NetNet.js`, and `NNE` (the instance of the `Netitor`, see [netizenorg/netitor](https://github.com/netizenorg/netitor) for more on that)
+
+
+#### Global Variables
+
+There are a few global variables used throughout the project by various files:
+
+- **NNE**: this is the instance of the [Netitor](https://github.com/netizenorg/netitor), which is netnet's code editor. We maintain this `Netitor` class (instantiated in [main.js](https://github.com/netizenorg/netnet.studio/blob/dev/www/js/main.js)) in it's own separate repo, as it's something that can be used on it's own outside the context of the studio, [here's a demo](https://netizenorg.github.io/netitor/)
+
+- **NNW**: this is the instance of [NetNet.js](https://github.com/netizenorg/netnet.studio/blob/dev/www/js/NetNet.js), which essentially *is* netnet (or the netnet window). You can use this global object to access the instance of netnet's menu ([Menu.js](https://github.com/netizenorg/netnet.studio/blob/dev/www/js/Menu.js)) via `NNW.menu` as well as netnet's search bar ([SearchBar.js](https://github.com/netizenorg/netnet.studio/blob/dev/www/js/SearchBar.js)) via `NNW.menu.searchbar`
+
+- **WIDGETS**: netnet's widget system, For more on how the Widget system works see the [Creating Widgets](Creating-Widgets.md) doc.
+
+- **CONVOS**: the conversations currently loaded into netnet's dialogue system. For more on how this system works see the [Creating Dialogue](Editing-Dialogue.md) doc.
+
+- **utils**: the [utils.js](https://github.com/netizenorg/netnet.studio/blob/dev/www/js/utils.js) contains a collection of utility functions shared by various other files throughout the project. For more on these helper functions see the [Helpers](Helpers.md) doc.
+
+- **Maths**: a simple JS class with static math functions not included in JavaScript's standard library `Math` object. This is maintained in a separate repo: [Maths.js](https://github.com/nbriz/Maths)
+
+- **Color**: a simple JS class with static functions for doing different color maths, like converting a hex color value into an hsl string and vice-versa. This is maintained in a separate repo: [Color.js](https://github.com/nbriz/Color)
+
+- **Averigua**: a simple JS class that checks for all sorts of things, like the type of browser the user is using, whether it's mobile or not, font support, audio support, etc. This is maintained in a separate repo: [Averigua.js](https://github.com/nbriz/Averigua)

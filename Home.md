@@ -1,48 +1,14 @@
-Welcome to the netnet.studio wiki!
+Welcome netizens to the netnet.studio wiki! Here you'll find guides to contributing to the netnet.studio repo. You'll of course need a GitHub account before getting started. Some contributions are easy to make directly on GitHub (like editing netnet dialogue), but most will likely require you setup a local environment so you can work on code in your preferred editor on your computer.
 
-# Setup Local Development Environment
+![netnet](netnet.png)
 
-netnet.studio is almost entirely a client-side application, but there is some server side logic. For this reason we need to have [nodejs](https://nodejs.org/en/) installed (to run the server and download dependencies) as well as [git](https://git-scm.com/).
+# General Stuff
 
-1. First, clone the repo and install dependencies:
+- [Setting up a local environment](Setting-Up-The-Repo-Locally.md): how to setup the repo and run the server locally, as well as some general development notes.
+- [Project Architecture](Project-Architecture.md): overview on how the code in this repo is organized and our thoughts behind it.
 
-```
-git clone https://github.com/netizenorg/netnet.studio.git
-cd netnet.studio
-npm install
-```
+# Specific Stuff
 
-2. Then you'll need to create the `.env` file by running:
-```
-npm run env-file
-```
-
-3. (optional) If you want to test the GitHub functionality (have netnet save/open projects to/from your GitHub account for you), you'll have to follow these steps to [create your own GitHub OAuth credentials](https://docs.github.com/en/developers/apps/creating-an-oauth-app). for **Homepage URL** enter `http://localhost:8001` for **Authorization callback URL** enter `http://localhost:8001/user/signin/callback`. then copy and paste your **Client ID** and **Client Secret** into the `.env` style created in step 2.
-```
-PORT = 8001
-GITHUB_CLIENT_ID = YOUR_CLIENT_ID_HERE
-GITHUB_CLIENT_SECRET = YOUR_CLIENT_SECRET_
-TOKEN_PASSWORD = MAKE_UP_SOME_RANDOM_PASSWORD_HERE
-```
-
-# Development Flow
-
-To run the server:
-```
-node server
-```
-Then visit `http://localhost:8001` in the browser (assuming 8001 is the port number in the `.env` file).
-
-We're using [standardJS](https://standardjs.com/) as our style guide, so before pushing any code we should check that everything's tidy by running:
-```
-npm run lint
-```
-But that can get annoying, so it's better to just install a [standard plugin](https://standardjs.com/#are-there-text-editor-plugins) for your preferred code editor so we can do our linting as we code.
-
-# Details
-
-- ## [Project Architecture](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture) (how stuff's organized)
-- ## [Creating Widgets](https://github.com/netizenorg/netnet.studio/wiki/Creating-Widgets) (new functionality add-ons/plugins)
-- ## [Creating Convos](https://github.com/netizenorg/netnet.studio/wiki/Creating-Widgets) (netnet's dialogue menus)
-- ## [Creating Tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials)
-- ## [State Management](https://github.com/netizenorg/netnet.studio/wiki/State-Management) (dispatching and listening to "actions")
+- [Creating Dialogue](Editing-Dialogue.md): netnet's dialogue system is what handles it's text bubbles that show up when interacting with netnet. this doc explains how it works, how to edit dialogue (to fixing grammar or spelling for example) and how to create new dialogue (to accompany a widget for example).
+- [Creating Widgets](Creating-Widgets.md): netnet's widget system is used to create all the various windows that pop up, from information boxes like the privacy policy to full blown code generators like the color widget.
+- Creating Tutorials

@@ -1,134 +1,328 @@
+# Widgets
+
+![color widget](color-widget.gif)
+
+Widgets are multi-purpose independent windows. These are essentially netnet.studio **"addons"** or **"plugins."** They can be used during tutorials to open up other media types (images, videos, gifs, audio, texts, 3D objects, etc). Widgets can also be their own miscellaneous utilities. For example we could create a widget that explains some concept using interactive graphics. Widgets can also be GUIs that interact with the netitor, for example a widget that generates snippets of CSS code. The sky's the limit!
+
+The docs below explain how to use netnet's widget system for creating all sorts of custom widgets. For a rundown on some of netnet's core widgets refer to the widget section of the [Project-Architecture](Project-Architecture.md#widgets) doc.
+
+- [The Widget System](#system)
+- [Creating a Simple Widget](#simple)
+- [Widget Properties and Methods](#props)
 
 
+- Creating a Video Widget
+- [Creating a Custom Widget](#custom)
+- [Creating a Code Generator Widget](#code-gen)
 
-Widgets are multi-purpose independent windows. These are essentially netnet.studio **"addons"** or **"plugins."** They can be used during tutorials to open up other media types (images, videos, gifs, audio, texts, 3D objects, etc). Widgets can also be their own miscellaneous utilities. For example we could create a widget that explains some concept using interactive graphics. Widgets can also be GUIs that interact with the netitor, for example a CSS generator that outputs to the line where the user's cursor is currently positioned. The sky's the limit!
+# <a id="system"></a> The Widget System
 
-![netnet widgets](widgets.gif)
+All the logic for how netnet's Widget system works can be found in [www/js/Widget.js](https://github.com/netizenorg/netnet.studio/blob/dev/www/js/Widget.js) and so any bug fixes or modifications to the actual Widget system itself would happen there. The system creates a global `WIDGETS` object which you can test in your browser's dev console, copy+paste one of the following lines for example:
 
-# the Simplest sort of Widget
-
-The [Widget](https://github.com/netizenorg/netnet.studio/blob/master/www/js/Widget.js) class can be used to instantiate new widgets. A widget is a window styled to match netnet's current theme. This includes shadows that respond to the mouse's position. If the window manager update's netnet's theme all widgets will automatically update their themes to match. (for more info on changing netnet's state including how to dispatch a `CHANGE_THEME` action see the [State Management](https://github.com/netizenorg/netnet.studio/wiki/State-Management) wiki page)
-
-To instantiate a new widget:
 ```js
-const w = new Widget({
-  title: 'settings',
-  innerHTML: element
+// Returns an array of all the files currently loaded into the system.
+// These are the actual JavaScript files used to generate different
+// sorts of widgets. These are essentially the various widget classes.
+// (to load a custom widget class see Creating Custom Widget below)
+WIDGETS.loaded
+
+// Returns an array keys of every widget currently instantiated in netnet.
+// These are the ids of the actual widgets themselves (rather than the
+// JavaScript files used to generate them)
+WIDGETS.instantiated
+
+// Returns an array with references to the actual widgets objects
+// themselves (ie. the instantiated widgets).
+WIDGETS.list()
+```
+
+# <a id="simple"></a> Creating a Simple Widget
+
+![simple widget](simple-widget.png)
+
+To create a new widget you can use the WIDGET's `.create()` method, which takes an object that can contain any number of optional properties, but requires a `key` property, which must be a unique id that isn't being used by any other widget. You can use `WIDGETS.instantiated` to reference a list of unique keys for all the currently instantiated widgets (your key can be anything other than those). To test this out try copy+pasting the following into the browser's developer console:
+
+```js
+// to create the widget first run
+WIDGETS.create({
+  key: 'welcome-widget',
+  title: 'Welcome to netnet.studio!',
+  innerHTML: 'by <a href="https://netizen.org" target="_blank">netizen</a>'
+})
+
+// then to open the widget run
+WIDGETS.open('welcome-widget')
+
+// you could also do both at the same time
+WIDGETS.create({ key: 'just-a-test' }).open()
+
+// you can also close it by calling
+WIDGETS.close('just-a-test')
+```
+
+# <a id="props"></a> Widget Properties and Methods
+
+Widgets have various properties all of which can be set in the constructor by passing it any of the following options:
+
+```js
+WIDGETS.create({
+  type: 'Widget',         // type of widget
+  key: 'my-new-widget',   // the widget's id
+  title: 'My New Widget', // for widget title bar
+  innerHTML: 'hi there',  // html string or HTMLElement
+  closable: true,         // allow user to close the widget
+  resizable: true,        // allow user to resize the widget
+  listed: true,           // should widget be listed in search results
+  left: 20,               // position from left (x axis)
+  right: 20,              // position from right (x axis) instead of left
+  top: 20,                // position from top (y axis)
+  bottom: 20,             // position from bottom (y axis) instead of top
+  zIndex: 100,            // stacking value (z axis)
+  width: 500,             // window width
+  height: 500             // window height
 })
 ```
-Where the value of the innerHTML property can either be an string (including an html string like `<h1>Hello World!</h1>`) or an instance of HTMLElement (ie. a DOM element, `const element = document.createElement('h1')`).
 
-Widgets are resizable by default (the users can click and drag the bottom right corner to resize), but if we don't want a widget to be resizable by the user we can set the optional `resizable: false`. When widgets are loaded into netnet using the `LOAD_WIDGETS` action (see Instantiating Widgets below) it will automatically be indexed and tracked by the Widgets Menu. If for whatever reason the Widgets Menu should not include this widget in it's list you can set the optional `listed: false`.
+You can interact with any instantiated widget directly by calling `WIDGETS['my-new-widget']`, alternatively you could also pull it from the `WIDGETS.list()` array (as mentioned above). You can the call the widget's various properties like `WIDGETS['my-new-widget'].resizable` or `WIDGETS['my-new-widget'].width`, there is also a ready only `WIDGETS['my-new-widget'].opened` property which returns a boolean (`true` if the widget is currently opened, `false` if not)
 
-If we'd like to instantiate the widget at a particular location and/or at a particular size we can use these optional properties:
+You can also call various different methods on your instantiated widget, for example:
+
 ```js
-const w = new Widget({
-  title: 'settings',  // required
-  innerHTML: element, // optional html string or HTMLElement
-  resizable: true,    // optional (allow user to resize)
-  listed: true,       // optional (allow user to star/display in Widgets Menu?)
-  left: 20,           // optional
-  top: 20,            // optional
-  zIndex: 100,        // optional (make sure it's always between 100 && 200)
-  width: 500,         // optional
-  height: 500         // optional
+// to open and close the widget
+// similar to WIDGETS.open(id) and WIDGETS.close(id)
+WIDGETS['my-new-widget'].open()
+WIDGETS['my-new-widget'].close()
+
+// to select some html content in the widget's innerHTML
+WIDGETS['my-new-widget'].$(selector)
+// for example this would return all the <a> elements with a class of pizza
+WIDGETS['my-new-widget'].$('a.pizza')
+
+// you can change the widget's position (and really any CSS)
+// by passing an object to the update method, for example
+WIDGETS['my-new-widget'].update({
+  top: 50,
+  right: 50
 })
-```
-We can pass these properties a number or a CSS string, like `x: '50vw'` and `width: '100%'` and `y: '100px'`.
 
-## Widget Properties
+// if you want to animate/transition the change in position
+// pass the number of miliseconds as a second argument
+WIDGETS['my-new-widget'].update({ left: 10 }, 1000)
 
-All the properties passed in the constructor's options argument can also be accessed/updated via the instance's properties at any point, for example:
-```js
-w.title = 'layout settings'
-w.innerHTML = '<h1>these are the options</h1>'
+// by default, if no position is set in the constructor
+// widgets will open in the center of the page
+// if you ever want to recenter a widget call
+WIDGETS['my-new-widget'].recenter()
 
-w.left = innerWidth / 2
-w.top =  '50vh'
-w.bottom = 20
-w.right =  '50vh'
-w.zIndex = 100
-w.width = '50vw'
-w.height = '50vh'
-
-w.opened // read only property, returns true/false
+// if there are other widgets on the page obstructing your widget
+// you can call it to the front of the z stacking order
+WIDGETS['my-new-widget'].bring2front()
 ```
 
-## Widget Methods
+Widgets also have an event system (like pretty much everything in netnet), which works like this:
 
-It's important to note that instantiating the widget creates it in memory, but it does not visually present it to the user. In order to display the widget we need to use the instance's `.open()` method. There's also the `.close()` method for hiding the widget (while maintaining it in memory)
 ```js
-w.open()   // display
-w.close()  // hide
-```
+// to register a new event listener
+WIDGETS['my-new-widget'].on(event, callback)
 
-There are also a couple methods for positioning the Widget `recenter()` which returns the widget to it's default position at the center the window, and `update(cssObj, transitionTime)` which animates a move/tween from the current position to the position object passed as the first argument.
-```js
-w.recenter() // recenters the widget
-
-// when using update() to position the widget (left/right/top/bottom)
-// you must pass number values (not strings), for example:
-w.update({ top: 29, right: 20 }, 500)
-```
-
-You can also attach events to the Widget's open/close event using the `on()` method:
-```js
-// to create event listeners
-w.on('open', () => {
-  // do a thing right after the widget opens
+// // you can listen for the 'open' and 'close' events for example
+WIDGETS['my-new-widget'].on('open', (eve) => {
+  console.log('My New Widget was just opened!')
 })
-w.on('close', () => {
-  // do a thing right after the widget closes
+
+// you can also unsubscribe the listener after it's called
+// if you don't want it to ever fire on that event again
+WIDGETS['my-new-widget'].on('open', (eve) => {
+  console.log('My New Widget was just opened!')
+  eve.unsubscribe()
 })
+
+// you can make up your own events to...
+WIDGETS['my-new-widget'].on('test', (eve) => {
+  console.log(eve.data)
+})
+// and then to emit a custom event you can do
+WIDGETS['my-new-widget'].emit('test', { data: 100 })
 ```
 
-# Instantiating Widgets
 
-In most cases we'll want the [StateManager](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) to keep track of the Widget instance, to make that happen we'll need to instantiate it like this:
+# <a id="custom"></a> Creating a Custom Widget
+
+When the options and functionality provided above aren't enough for doing whatever it is you want to do with a widget, maybe because you need a method or property that doesn't exist in the base Widget class, you can create your own custom widget by extending this base class.
+
+![custom widget](custom-widget.gif)
+
+Custom widgets need to be defined in the [www/js/widgets](https://github.com/netizenorg/netnet.studio/tree/dev/www/widgets) directory and should look something like this:
+
 ```js
-// the keyname has to be unique among the other globally loaded
-// widgets in the window.WIDGETS dictionary/object
-STORE.dispatch('LOAD_WIDGETS', {
-  keyname: new Widget({ title: 'settings', innerHTML: element })
-})
-```
-Of course if we instantiate the widget outside of the dispatch call we could also pass the instance into it like this: `STORE.dispatch('LOAD_WIDGETS', { name: w })` assuming `w` is an instance of a `Widget`.
-
-If you instantiate a widget without loading it into netnet's state by dispatching a 'LOAD_WIDGETS' action, then not only will it not be managed by the StateManager but it also won't show up in the Widgets Menu (regardless of it's `.listed` value). **NOTE:** when instantiating a widget in a tutorial and including it in the `TUTORIAL.widgets` array, the TutorialManager will take care of dispatching the `LOAD_WIDGETS` action. See the [Creating Tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials) wiki for more on that.
-
-# Custom Widgets (extending the base Widget class)
-
-The basic widget class is great for doing things like loading up images or videos, but for more interesting/complicated widgets we can create our own widget classes by extending the base widget class, for example:
-```js
-class RandomColor extends Widget {
+// the name of this file should match the class name,
+// for example MyCustomWidget.js
+class MyCustomWidget extends Widget {
   constructor (opts) {
     super(opts)
-    this.key = 'random-color'
-    this.keywords = ['rgb', 'colour', 'chance']
 
-    this.title = 'Random Color'
-    this.innerHTML = `<button>insert color</button>`
-    this.$('button').onclick = () => { this.click() }
+    this.key = 'my-custom-widget'
+    this.title = 'Welcome!'
+    this.innerHTML = `
+      <h1>This is a custom Widget</h1>
+      <button>click me!</button>
+    `
+
+    this.$('button').addEventListener('click', () => this.random())
   }
 
-  click () {
-    const r = Maths.randomInt(255)
-    const g = Maths.randomInt(255)
-    const b = Maths.randomInt(255)
-    const code = `rgb(${r}, ${g}, ${b})`
-    NNE.cm.replaceSelection(code)
+  random () {
+    const r = Math.random() * 255
+    const g = Math.random() * 255
+    const b = Math.random() * 255
+    this.$('h1').style.color = `rgb(${r}, ${g}, ${b})`
   }
 }
+
+window.MyCustomWidget = MyCustomWidget
 ```
-> NOTE: Maths is one of netnet's global objects, see the Global Objects section in the [Project Architecture](https://github.com/netizenorg/netnet.studio/wiki/Project-Architecture) wiki
 
-The [WindowManager](https://github.com/netizenorg/netnet.studio/tree/master/www/js#windowmanager) handles loading all of netnet's widget classes when the page loads. In order for the WindowManager to find the widgets they need be saved in the `www/widgets` directory. The directory also has an `ExampleWidget.js` file which can be copied and used as a template or starting point. Assuming we want to WindowManager to automatically instantiate (via `LOAD_WIDGETS`) for us, we need to make sure that the class name matches the name of the file itself and we also need to make sure we define a `.key` property in our constructor.
+Assuming you've saved the file above into the widgets folder, you can check and see if your widget works by opening your browser's dev console and running:
+```js
+WIDGETS.open('my-custom-widget')
+```
 
-If we want this widget to show up in netnet's [SearchBar](https://github.com/netizenorg/netnet.studio/tree/master/www/js#searchbar) results then we also need to include the optional `.keywords = []` array of tags/keywords.
+This is a contrived example, but you can see how this widget includes a custom method `random()` which wouldn't be possible using the simple widget approach explained above. You could now also do `WIDGETS['my-custom-widget'].random()` in the dev console to run that custom method.
+
+**NOTE:**
+
+If you had tried to run `WIDGETS['my-custom-widget'].random()` before `WIDGETS.open('my-custom-widget')` you would have gotten an error saying **WIDGETS['my-custom-widget'] is undefined**, that's because the `.open()` method is doing some extra work behind the scenes.
+
+If you had opened your dev console and checked the `WIDGETS.loaded` first, you'd notice that it does not include your new `MyCustomWidget.js` file. This is because netnet doesn't load all the custom widgets by default (loading all the widgets on page load delays the initial load time unnecessarily). Instead the widget system provides a **load** method, for example: `WIDGETS.load('MyCustomWidget.js')`, to load the widget when you need it. This will add it to the `WIDGETS.loaded` array, as well as instantiating it automatically, which adds it to the `WIDGETS.instantiated` array, at which point you can interact with it like any other widget.
+
+The difference between `WIDGETS['my-custom-widget'].open()` and `WIDGETS.open('my-custom-widget')`, is that the latter checks to see if the widget has been loaded first and if not loads it for you, and then instantiates it before opening it.
+
+The reason the widget system also instantiates it automatically is because the default assumption is that there is only ever meant to be a single instance of your custom widget. That said, if you're trying to create a new **type** of widget, which is meant to be instantiated multiple times you can let the widget system know that you don't want it auto-instantiated by including the following getter in your custom widget:
+```js
+static get skipAutoInstantiation () { return true }
+```
+
+### [Example Widget Template](https://github.com/netizenorg/netnet.studio/blob/dev/www/widgets/ExampleWidget.js) 
+
+Check out the [ExampleWidget](https://github.com/netizenorg/netnet.studio/blob/dev/www/widgets/ExampleWidget.js) for other things you might want to consider when creating a custom widget. It also serves as a nice template you can duplicate to create your own custom widget from.
 
 
-# Conversations
+# <a id="code-gen"></a> Creating a Code Generator Widget
 
-The next section explains how to use the [Convo](https://github.com/netizenorg/netnet.studio/blob/master/www/js/Convo.js) class to create conversations, netnet's interactive speech bubbles.
+The widget system provides some extra methods intended to make the creation of code generator widgets a little easier. A code generator widget is a custom widget designed for generating snippets of code to be injected into netnet's editor with the help of a GUI. A good example would be the [ColorWidget.js](https://github.com/netizenorg/netnet.studio/blob/dev/www/widgets/ColorWidget.js)
 
-### Next: [Creating Conversations](https://github.com/netizenorg/netnet.studio/wiki/Creating-Conversations)
+![color widget](color-widget.gif)
+
+Like any other widget it begins with creating a new file for your custom widget in the [www/js/widgets](https://github.com/netizenorg/netnet.studio/tree/dev/www/widgets) directory:
+
+```js
+// FontSizeGenerator.js
+class FontSizeGenerator extends Widget {
+  constructor (opts) {
+    super(opts)
+
+    this.key = 'font-size-generator'
+    this.title = 'Font Size Generator'
+    this._createHTML()
+
+    // here we listen for cursor activity in netnet's editor
+    NNE.on('cursor-activity', (e) => {
+      if (!e.selection || e.language !== 'css') return
+      // if css code in the editor has been selected/highlighted
+      const css = this.parseCSS(e.selection) // let's parse the selection
+      if (css && css.property === 'font-size') {
+        // if we've selected a css declaration for font-size
+        // update the sliders' value to match the value selected
+        this.slider.value = parseInt(css.value)
+        // and update the code field to match the value selected
+        this.codeField.value = `font-size: ${css.value};`
+      }
+    })
+  }
+
+  _createHTML () {
+    const div = document.createElement('div')
+
+    // let's create an instance of the <code-slider> custom element
+    this.slider = this.createSlider({
+      value: 100,
+      label: 'font size',
+      change: (e) => { // when the slider's value changes
+        // update the value of the code field
+        this.codeField.value = `font-size: ${e.target.value}px;`
+      }
+    })
+
+    // now let's create an instance of the <code-field> custom element
+    this.codeField = this.createCodeField({
+      value: 'font-size: 100px',
+      change: (e) => { // when the field's value changes
+        const css = this.parseCSS(e.target.value) // let's parse it's css
+        if (css.property === 'font-size') { // if it contains font-size
+          // update the slider's value to match the value enterd in the filed
+          this.slider.value = parseInt(css.value)
+        } else { // if the user changed the css property
+          // change it back to font-size
+          this.codeField.value = `font-size: ${this.slider.value}px`
+        }
+      }
+    })
+
+    // let's append both the slider and code field to the parent div
+    // and update our widget's innterHTML
+    div.appendChild(this.slider)
+    div.appendChild(this.codeField)
+    this.innerHTML = div
+  }
+}
+
+window.FontSizeGenerator = FontSizeGenerator
+```
+
+This widget would end up looking something like this:
+![font generator](font-generator.gif)
+
+This widget makes use of a few special methods built into the base Widget class for creating a couple of different custom elements `<code-field>` and `<code-slider>` which are used to render the input field and slider seen in the gif above.
+
+The options you can pass into the code field method are:
+```js
+this.codeField = this.createCodeField({
+  value: 'font-size: 12px', // the default value to display in the field
+  change: () => {/* function to run when the value in the field changes */}
+})
+```
+
+The options you can pass into the slider method are:
+```js
+this.codeField = this.createSlider({
+  value: 100, // the default value to set the slider to
+  change: () => {/* function to run when the slider value changes */},
+  min: 0, // minimum value for the slider (default 1)
+  max: 100, // maximum value for the slider (default 255),
+  step: 10, // the sliders step value (default 1)
+  label: 'font-size', // optional label to display below the slider
+  bubble: '#ff0', // optional colored circle to display above the slider
+  background: '#f00', // optional slider color
+})
+```
+
+It also makes use of a `parseCSS()` method which can take a CSS declaration as a string and returns an objects with the declarations property and value parsed out. Some examples of the sorts of objects it returns are:
+
+```js
+this.parseCSS('font-size: 24px;')
+// returns: { property: 'font-size', value: ['24px'] }
+
+this.parseCSS('padding: 5px 10px 5px 20px;')
+// returns: { property: 'padding', value: ['5px', '10px', '5px', '20px'] }
+
+this.parseCSS('transform: translate(10px, 20px) rotate(90deg)')
+/*
+  returns: {
+    property: 'transform',
+    value: [
+      ['translate', '10px', '20px'],
+      ['rotate', '90deg']
+    ]
+  }
+*/
+```
