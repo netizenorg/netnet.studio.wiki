@@ -12,7 +12,7 @@ a netnet URL does not necessarily need to contain any hashes, but it can contain
 
 a netnet URL does not necessarily need to contain any URL parameters, but it can contain different combinations of any of the following:
 
-- **tutorial**: the value of this param is the name of a tutorial to automatically load, for example https://netnet.studio/?tutorial=what-is-code
+- **tutorial**: the value of this param is the name of a tutorial to automatically load, for example https://netnet.studio/?tutorial=what-is-code you can also start the tutorial at a particular time point by specifying a value in seconds using the `t` param, for example: https://netnet.studio/?tutorial=what-is-code&t=60 (this will start the tutorial 1min in)
 - **ex**: the value of this param is the id of an example in netnet's [example database](https://github.com/netizenorg/netnet.studio/blob/master/data/examples-urls.json), for instance: https://netnet.studio/?ex=7
 - **w**: the value of this param is the key name of any netnet widget you want automatically opened as soon as netnet loads, for example: https://netnet.studio/?w=tutorials-guide
 - **c**: the value of this param is a shortcode, a reference to an entry in netnet's database for a CODE_HASH a student chose to shorten to avoid having such a long URL, for example: https://netnet.studio/?c=6
