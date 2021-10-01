@@ -288,6 +288,8 @@ The options you can pass into the code field method are:
 ```js
 this.codeField = this.createCodeField({
   value: 'font-size: 12px', // the default value to display in the field
+  readonly: false, // weather or not the user can change input field content
+  update: ()_=> {/* function to run every time there's new input */},
   change: () => {/* function to run when the value in the field changes */}
 })
 ```
