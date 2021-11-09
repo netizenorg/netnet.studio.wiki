@@ -35,13 +35,17 @@ But that can get annoying, so it's better to just install a [standard plugin](ht
 
 When writing any CSS, we're doing our best to stick to [BEM](http://getbem.com/introduction/), refer to this post on [CSS-Tricks](https://css-tricks.com/bem-101/) for a general introduction.
 
-### netitor updates
+### Updating Dependencies
 
-netnet's code editor is an instance of netizen's [netitor](https://github.com/netizenorg/netitor) which is an entirely separate repo. When updates are pushed to the netitor repo you should run the following command to download the latest version of the netitor into your local repo.
+There are a few dependencies that we (@netizenorg) or Nick (@nbriz) maintain in separate repos, most important of which is netnet's code editor which is an instance of netizen's [netitor](https://github.com/netizenorg/netitor). When updates are pushed to these separate repos you'll need to update your local copy of these modules. The following npm scripts can be used to update these dependencies:
 
-```
-npm run update-netitor
-```
+- to update the [netitor](https://github.com/netizenorg/netitor) run `npm run update-netitor`
+- to update [Color.js](https://github.com/nbriz/Color) run `npm run update-color`
+- to update [Maths.js](https://github.com/nbriz/Maths) run `npm run update-maths`
+- to update [Averigua.js](https://github.com/nbriz/Averigua) run `npm run update-averigua`
+- to update [FileUploader](https://github.com/nbriz/FileUploader) run `npm run update-dev`
+
+When in doubt, you can always delete your entire `node_modules` folder and simply run `npm install` to download a fresh copy of all the dependencies (including 3rd party server side dependencies, listed in our [package.json](https://github.com/netizenorg/netnet.studio/blob/master/package.json)).
 
 ### GitHub Integration
 
