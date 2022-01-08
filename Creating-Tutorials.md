@@ -1,242 +1,38 @@
-**NOTE: OUTDATED ---- NEEDS UPDATING ONCE THIS SECTION HAS BEEN REFACTORED**
+# Creating Examples and Tutorials
 
+At the moment, netnet's "Internet Artists' Guide" (the learning guide) has a section for **examples**, another for **tutorials** and then an **appendix** with links to various netnet reference widgets. This wiki explains how to use netnet's built-in meta-widgets to create interactive code examples as well as hypermedia tutorials. Creating new reference widgets for addition to the appendix is a bit more of an involved process (no meta-widget for this, you'll need to write some code), see [Creating Widgets](Creating-Widgets) for more on that.
 
-Within the context of netnet.stuio, a "tutorial" is a directory which consists of a `metadata.json` file, as well as a JavaScript file with the tutorial's content (the "steps" and any necessary widgets) as well as any other accompanying assets (images, videos, etc). netnet's [TutorialManager.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/StateManager.js) (instantiated globally in [main.js](https://github.com/netizenorg/netnet.studio/blob/master/www/js/main.js) as `NNT`) is responsible for much of the internal tutorial logic. It can load tutorial data by passing a tutorial name (or URL) into it's `.load()` method, for example:
-```js
-// loading an internal tutorial
-NNT.load('example')
+## Creating Interactive Code Examples
 
-// loading an externally hosted tutorial
-const url = 'https://raw.githubusercontent.com/netizenorg/netnet.studio/master/www/tutorials/example/'
-NNT.load(url)
-```
-It can also launch a tutorial on page load by passing netnet a `tutorial` URL parameter, ex: `http://netnet.studio/?tutorial=name-or-url`.
+#### a simple code sketch
 
-- [metadata.json](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials#metadata)
-- [main js file](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials#main-js-file)
-  - [linear tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials#linear-tutorials)
-  - [using widgets](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials#using-widgets)
-  - [non-linear tutorials](https://github.com/netizenorg/netnet.studio/wiki/Creating-Tutorials#non-linear-tutorials)
+The quickest way to start working on an interactive code example is to go straight to netnet's editor: https://netnet.studio/#sketch and start writing (or copy+paste) some code. Once you've created something you want to share with a student or collaborator use the save shortcut (`ctrl + s` or `cmd + s` on Mac). Using this shortcuts saves the code currently in the editor into netnet's local session data (see [Data Privacy](Data-Privacy) for more on that), but netnet will also give you the option to "share" this sektch, choose the "Can I share it" option and netnet will present you with a sharable URL that you can copy+paste anywhere. This URL contains a compressed version of the code itself, this way examples/sketches can be shared with others without the need to create accounts or store any data on our servers. Sharing sketches with students and collaborators via netnet is great because not only can they inspect your code using netnet's friendly helper info (by double-clicking on any piece of your code) but also experiment with it in realtime. Any remix they make can then be sent back to you the same way!
 
-# metadata
+#### annotated code sketches
 
-In the root directory of a tutorial, we need to define all the meta data in a json file named `metadata.json` which should look like this:
+You can also create annotated code examples, using the **Demo/Example Maker** widget, where netnet is used to explain the code in its editor step by step. Here's [a simple example](https://netnet.studio/#example/eJx1Um1P2zAQ/is3T+JFyihjmsZKV6mwamvHKqa0TFPDB9e5NqaOncWXhYD47zu3dAXBJEuW7cfPy93dCStzFG2RYu5EJKgpwunr+Pt56yyOYSa9Vp4fltiI9vvjSCiXBsTrsLdw2NzGkw+jb4dL8tUonlycDm6VHV7W1xfnx8Vw8uP6Ytw3l2f9j6NJFTeHv/B3r9dbHvaOkEm1nTvRnt4J0mQC6wKJtF2AJ1kSpgyZO1V50baVMewObyi4wxJ3PUj4g2UDXueFQcAbudrJQchiPZWSEDJXwwCUtDBDqDymAYA3hZHawh5l2i5BWuuIwfsQQgE/5A1gqsmVr8R9tLUXygJ9gzla8ltz07fRu6t/7saZ9sCLJTee3DycVr9x/TsCCjBnQxAljQnGMoTOrKv4GctOa9bdgqVNweglQu48ba59BJrYsvXak38QcQXaUMFOiNLdMXSy5ttZ0EmntbpcsSnj/FNc6zmQ5MIfPK/AmWOgpUcFONrGP0WqEe0qzcbMY8HA+UJBoEbgpiguP3FJEp6zlUgiIqgzrbJND4MMuBIcC5RPKF6yGlNZKapK/M8oDey6EbVsIuj4gjWUkd5/SoTh0UgEt0gZrZZ88XPw+Ut/HE93M8rNmxLnPIZW4e7VQci5t5+IbtBk90VVFs5jpxUIu2EYeOgS4TdmmDaU5yHipnOWFRFSdrluOodMRI0zKOSCv3C6q/u/GGI/Hw==) of what an annotated code demo look like.
 
-```json
-{
-  "main": "main.js",
-  "title": "New Media Art",
-  "subtitle": "understanding digital art as a metamedia",
-  "author": {
-    "name": "Nick Briz",
-    "preferred": "Nick",
-    "url": "http://nickbriz.com"
-  },
-  "description": "Lorem ipsum dolor sit amet",
-  "keywords": ["art", "metamedia", "html"],
-  "checkpoints": {
-    "defining new media": "intro",
-    "new media as a metamedium": "metamedia",
-    "taxonomies && properties": "tax-and-props",
-    "new media as a cultural movement": "movement",
-    "new media as an ecology": "ecology"
-  },
-  "references": [
-    {
-      "note": "'Murray, Janet H.\"Inventing the Medium\" The New Media Reader. Ed. Noah Wardrip-Fruin & Nick Montfort. MIT Press, 2003.",
-      "url": "http://www.newmediareader.com/book_samples/nmr-intro-murray-excerpt.pdf"
-    },
-    {
-      "note": "Kay, Alan & Adele Goldberg. \"Personal Dynamic Computer\" Computer 10(3):31-41. March 1977",
-      "url": "http://www.newmediareader.com/book_samples/nmr-26-kay.pdf"
-    }
-  ]
-}
-```
+![demo/example maker widget](example-maker.png)
 
-**main** should be a path to the js file containing our tutorial data.
+To create these start by opening the **Demo/Example Maker** widget with the `ctrl + 4` (`cmd + 4` on Mac) shortcut key. You can use this to create step-by-step instructions which will appear like a "table of contents" in netnet's **Code Examples** widget that'll automatically open along with the code in the editor when you share the generated URL with others.
 
-**keywords** is an optional array of tags/keywords used by netnet's search bar
+You need at least 1 step  which is named "getting started" by default, but you can change this by editing the content in the *step title* field and pressing the *update step* button. You can optionally choose to have netnet focus on (spotlight) a particular section of your code by specifying the line nubmers (comma separated) of the code you'd like to highlight in the *line numbers* field. The text you type into the *explain step* field is the content that will show up in netnet's speech bubble.  This can include HTML code (like `<code>`, `<b>`, `<i>` and `<a>` elements). To save the contents of a step press the *update step* button.
 
-**checkpoints** is an optional object netnet uses to create the sections menu (think "table of contents" or "list of chapters"), the values for which should be id names from the associated steps (ie. where those "chapters" begin) or their index value (if the step doesn't have an id, for example in the case of linear tutorials).
+To add a new step to your demo press the *add step* button. You can switch between and edit other previously created steps by selecting it in the *editing step* drop down menu, making any edits, and then pressing *update step*. You can also optionally delete the currently selected step from the list by pressing the *remove step* (warning, there is no "undo").
 
-**references** sources for any external references or sources for claims made throughout the tutorial.
+To share your annotated code example with someone simply press the **generate link** button and then click on the generated link (containing not only your compressed code but also all the annotation data) to copy it.
 
+#### contributing your annotated sketch as a new netnet demo
 
-# main js file
+ If you'd like to contribute the example you made to our project so that it appears in netnet's **Code Examples** widget publicly for everyone to learn from, you'll need fork the [netnet.stuio repo](https://github.com/netizenorg/netnet.studio) and clone down a local copy to your own computer. Then you can use the **Demo/Example Maker** widget to give your demo a **name** as well as select which category of demo it falls under from the drop-down menu. Then click on **download json** to download the example data you've created. Place that file into the `/netnet.studio/data/examples/` folder. Once there, *commit* this change and *push* your updates to GitHub. Then create a [pull request](https://github.com/netizenorg/netnet.studio/pulls) so we can review it before including your contribution to the project!
 
-The main js file should include a single global variable called `TUTORIAL` which should be an object with at least a `steps` array (collection of objects representing the data for each "step" in the tutorial). If the tutorial makes use of any custom widgets, those can be defined in the optional `widgets` property (itself an object).
+## Creating Interactive Hypermedia Tutorials
 
-```js
-window.TUTORIAL = {
-  steps: [/* array of "step" objects */],
-  widgets: {} // optional widgets created/used during tutorial
-}
-```
+**WARNING: THIS PART IS STILL WORK IN PROGRESS**
 
-## a "step" object
+In netnet v1.0, creating a new interactive hypermedia tutorial involved writing a lot of code. But I've been working on some tools for being able to generate all the necessary metadata using widgets/tools built right into netnet! You can check these out by opening up https://netnet.studio/ and pressing:
+- `ctrl + 3` (or `cmd + 3` on Mac) to open the **Netitor KeyLogger** widget, which can be used to record whatever you type into the code editor (which can later be played back in the interactive tutorials)
+- `ctrl + 2` (or `cmd + 2` on Mac) to open the **Live Streeeeeeeamz** widget, which is used to record the video (talking head) for tutorials as well as optionally also record whatever you type (like the KeyLogger) while recording that video so that your code/typing can be played back in sync with the recorded video.
+- `ctrl + 1` (or `cmd + 1` on Mac) to open the **Tutorial Maker** widget, which is used to create a new tutorial from videos and keylog data generated with the previous widgets. This widget is used to create the tutorial's metadata as well as add keyframes for any pop-up widgets and/or code highlights during the tutorial.
 
-A "step", is the object representing the data for that part of the tutorial (stored in the `steps` array). It needs to have at the very least a `content` property containing the info we want showing up in netnet's speech bubble at that step:
-```js
-{ content: 'content to display in text bubble' }
-```
-It can, however, contain much more data than that, here's a verbose example:
-```js
-{
-  id: 'defining new media', // id of step for non-linear tutorials
-  content: 'content to display in text bubble',
-  options: {/*  custom buttons to appear in text bubble */}
-  code: '<h1>code to be injected into netitor at this step</h1>',
-  edit: false, // should netitor be editable during this step
-  highlight: { // highlight code in the editor for this step
-    startLine: 10, // the line to start highlighting on
-    startCol: 16, // the column on that line to start on
-    endLine: 10, // the line to end highlighting on
-    endCol: 22, // the column on that line to end on
-    color: 'rgba(0, 255, 0, 0.5)' // highlight color
-  },
-  layout: 'dock-left', // change layout at this step
-  opacity: 0.5, // change opacity at this step
-}
-```
-The highlight property could also just be a number if/when we want to highlight the entire line with a default color, ex: `highlight: 10`
-
-## the "steps" array
-
-Her's an example of a simple (but totally functional) main.js file
-```js
-window.TUTORIAL = {
-  steps: [
-    { content: 'HTML isn\'t the only type of markup language.' },
-    { content: 'Others include MathML and even SVG.' },
-    { content: 'Artists like the Graffiti Research Lab have even made their own.' },
-    { content: 'It\'s called GML or Graffiti Markup Language.'}
-  ]
-}
-```
-![netnet dialogue](dialogue-array1.gif)
-
-
-## linear tutorials
-
-The previous example and the following are examples of "linear tutorials". If none of the steps have an `id` property the TutorialManager will assume they should be displayed linearly. Additionally, if a step doesn't include an `options` property it takes the liberty of creating "next" and "previous" buttons to navigate each step, as well as an "ok" button at the last step to complete the tutorial. We can of course overide these default buttons at any step by creating our own `options` property. In a linear tutorial an example options object could look like:
-```js
-//...
-  options: {
-    'go on to the next step': (e) => { e.next() },
-    'wait, go back a step': (e) => { e.prev() }
-  }
-//...
-```
-
-the `.next()` and `.prev()` methods are simply shorter alias of the `STORE.dispatch('TUTORIAL_NEXT_STEP')` and `STORE.dispatch('TUTORIAL_PREV_STEP')` (we could also just as simply call these).  Similarly there's a `.end()` alias for `STORE.dispatch('TUTORIAL_FINISHED')` and `.hide()` for `STORE.dispatch('HIDE_TUTORIAL_TEXT')`
-
-Here's an example of a functioning linear steps array with custom options:
-```js
-[
-  {
-    content: 'HTML isn\'t the only type of markup language.',
-    options: {
-      'oh no? what others are there?': (e) => e.next()
-    }
-  },
-  {
-    content: 'There\'s <a href="https://developer.mozilla.org/en-US/docs/Web/MathML" target="_blank">MathML</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/SVG" target="_blank">SVG</a>.',
-    options: {
-      'you don\'t say! Are there more?': (e) => e.next(),
-      'wait a sec, go back.': (e) => e.prev()
-    }
-  },
-  {
-    content: 'Oh yes! Artists like the Graffiti Research Lab have even made their own.',
-    options: {
-      'really? What\'s it called?': (e) => e.next(),
-      'wait a sec, go back.': (e) => e.prev()
-    }
-  },
-  {
-    content: 'It\'s called GML or <a href="https://en.wikipedia.org/wiki/Graffiti_Markup_Language" target="_blank">Graffiti Markup Language</a>.',
-    options: {
-      'wait a sec, go back.': (e) => e.prev(),
-      'cool thnx for the info!': (e) => e.end()
-    }
-  }
-]
-```
-![netnet dialogue](dialogue-array3.gif)
-
-## using widgets
-
-We can of course add other buttons to trigger other behavior, like opening up a custom widget, this can be done using `.open('widget name')` an alias for ` STORE.dispatch('OPEN_WIDGET', 'name')`. There's also `.close('widget name')`  an alias for ` STORE.dispatch('CLOSE_WIDGET', 'name')`
-
-Here's another simple (but totally functional) example:
-
-```js
-window.TUTORIAL = {
-  widgets: {
-    'color wheel': new Widget({
-      title: 'color wheel',
-      innerHTML: `<img src="https://cdn.sparkfun.com/assets/learn_tutorials/7/1/0/TertiaryColorWheel_Chart.png" alt="color wheel" style="width: 400px">`
-    })
-  },
-  steps: [
-    {
-      content: 'Take a look at this line of code, notice anything?',
-      highlight: 10
-    },
-    {
-      content: 'We\'ve changed the way we\'re defining colors.'
-    },
-    {
-      content: 'There are even more ways to specify colors in CSS.',
-      options: {
-        'launch color widget': () => e.open('color wheel'),
-        'cool, i\'m done': (e) => e.fin() // an alias for e.end() (^___^)
-      }
-    }
-  ]
-}
-```
-![netnet dialogue](dialogue-array2.gif)
-
-
-# non-linear tutorials
-
-What if we want to have a non-linear conversation with netnet? Where the user's choice determines which step they see next? In these instances we need to give our step objects an additional `id` property, which can be any string (but need to be unique to other id's in the array). We can then use the TutorialManager's internal `.goTo('id')` method (an alias for `STORE.dispatch('TUTORIAL_GOTO', 'id')`) in the option's callback functions by passing in the id of the step we want netnet to switch to when the user picks that option.
-
-```js
-[
-  {
-    id: 'begin',
-    content: 'Would you like to experiment a bit more?',
-    options: {
-      'yes please': (e) => e.goTo('more-experimenting'),
-      'naw, i\'m good': (e) => e.goTo('last')
-    }
-  },
-  {
-    id: 'more-experimenting',
-    content: 'Ok great, dont\'t forget about the helpful widgets!',
-    options: {
-      'open color widget': (e) => e.open('color picker'),
-      'ok, i\'m done': (e) => e.goTo('last')
-    }
-  },
-  {
-    id: 'last',
-    content: 'Great! hope you had a good time!',
-    options: {
-      'i did, thnx': (e) => e.end()
-    }
-  },
-]
-```
-![netnet dialogue](dialogue-array4.gif)
-
-
-## onload method
-
-**TODO: add hyper video tutorial functionality**
-
-
-### Next: [State Management](https://github.com/netizenorg/netnet.studio/wiki/State-Management)
+This system is still very very rough around the edges, it can only really be used locally (see [Setting up a local environment](Setting-Up-The-Repo-Locally)), but if you're curious to give it a try you can check out our internal [tutorial for making tutorials](https://www.youtube.com/watch?v=Ik927WIslYw).
