@@ -4,15 +4,11 @@ Welcome netizens to the netnet.studio wiki! Here you'll find general info on wha
 
 ### Intro stuff for curious netizens
 
-We like to say that netnet is an AI-TA (*artificial intelligence teaching assistant*).
+We like to say that netnet is an AI-TA (*artificial intelligence teaching assistant*), here's what that means:
 
-**For those just getting started** on their creative coding journeys netnet is here to help you navigate the studio's various edu materials (hypermedia tutorials, interactive examples/demos and various other guides/references). netnet is also a fairly functional realtime code editor in it's own right (with unique [beginner-focused helpers](Sketching#special-code-editor-features)), which can be used to sketch/experiment and can even [connect to your GitHub](Sketching#projects-github-integration) account to host/publish sketches and projects.
-
-**For creative coding educators** netnet can be leveraged in a variety of ways: as an online studio for implementing a "[flipped-classroom](https://en.wikipedia.org/wiki/Flipped_classroom)" model; it can also be used to create and share simple code examples with students, which not only include all of netnet's [beginner-focused helpers](Sketching#special-code-editor-features), but also the ability to create interactive code annotations; we're also working on tools to make it easier for other educators to create and contribute their own hypermedia tutorials!
-
-- Learning: [NEEDS UPDATING]
+- [Learning](Learning): learning how to code creatively for the Web is what netnet is all about! netent's learning guide includes a few different approaches including remixable (and often interactively annotated) code demos/examples as well as interactive hypermedia tutorials.
 - [Sketching](Sketching): part of what makes netnet tutorials so interactive is the fact that you can pause the video and directly edit/experiment with the code at any time. This is because we've built an entire code editor into netnet with all the standard features of a modern code editor as well as all sorts of additional features geared towards beginner creative coders!
-- Data Privacy: [NEEDS UPDATING]
+- [Data Privacy](Data-Privacy): learn more about our philosophy and unique approach to data privacy
 - [Anatomy of a netnet URL](Anatomy-of-a-netnet-URL): you'll find netnet's one and only "page" ([SPA](https://en.wikipedia.org/wiki/Single-page_application)) here: https://netnet.studio, but there's loads of ways to to view that page and preload it with examples, sketches and tutorials.
 
 ### General stuff for prospective contributors

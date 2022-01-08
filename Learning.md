@@ -1,0 +1,5 @@
+**TODO: THIS PAGE NEEDS MORE INFO --- WORK IN PROGRESS**
+
+**For those just getting started** on their creative coding journeys netnet is here to help you navigate the studio's various edu materials (hypermedia tutorials, interactive examples/demos and various other guides/references). netnet is also a fairly functional realtime code editor in it's own right (with unique [beginner-focused helpers](Sketching#special-code-editor-features)), which can be used to sketch/experiment and can even [connect to your GitHub](Sketching#projects-github-integration) account to host/publish sketches and projects.
+
+**For creative coding educators** netnet can be leveraged in a variety of ways: as an online studio for implementing a "[flipped-classroom](https://en.wikipedia.org/wiki/Flipped_classroom)" model; it can also be used to create and share simple code examples with students, which not only include all of netnet's [beginner-focused helpers](Sketching#special-code-editor-features), but also the ability to create interactive code annotations; we're also working on tools to make it easier for other educators to create and contribute their own hypermedia tutorials!
