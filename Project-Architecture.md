@@ -2,7 +2,7 @@
 
 netnet.studio is a "Single Page Application" (SPA), but unlike most modern SPA's which are developed using front end frameworks for creating SPA's (React, Vue, Angular, etc) netnet.studio is vanilla HTML/CSS/JS (...for now anyways, let's see how this *develops*). At the moment, we haven't found the need to minify, bundle or otherwise obfuscate any of the code in this project. We hope to keep it that way, we prefer it when we can **view-source** on a website and read through the code to understand what's going on.
 
-(*with the exception of a couple of dependencies: our [Netitor](https://github.com/netizenorg/netitor) library, [Fuse.js](https://fusejs.io/) the third party library which handle's netnet's "fuzzy" search and [highlight.js](https://highlightjs.org/) the third party library we're using to style our custom `<code-example>` element so that it's syntax highlighting matches netnet's as closely as possible*)
+(*with the exception of a couple of dependencies: our [Netitor](https://github.com/netizenorg/netitor) library and [Fuse.js](https://fusejs.io/) the third party library which handle's netnet's "fuzzy" search)
 
 - [The Structure (HTML)](#html)
 - [The Style (CSS)](#css)
