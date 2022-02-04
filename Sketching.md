@@ -10,6 +10,6 @@ In addition to standard code editor features, netnet's editor also has a few ext
   - [friendly error messages](friendly-error-messages)
   - [built in references](built-in-references)
   - [tidy code](tidy-code)
-- [Saving/Sharing Your Work](creating-sketches)
-  - [sketches](#sketches)
+- Saving/Sharing Your Work
+  - [sketches](creating-sketches)
   - [projects (GitHub integration)](creating-projects-(connecting-to-GitHub))
