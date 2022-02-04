@@ -1,4 +1,13 @@
 
+https://github.com/netizenorg/netnet.studio/wiki/editor.mp4
+
+![editor features](editor.mp4)
+
+[editor features](editor.mp4)
+
+<video src="editor.mp4"></video>
+
+<video src="https://github.com/netizenorg/netnet.studio/wiki/editor.mp4"></video>
 
 [netnet.studio](https://netnet.studio) is both a place for learning (via interactive tutorials) and making (via it's beginner friendly code editor). This page covers netnet's code editor and most of it's related features/functionality. To get started sketching code in netnet all you need to do is visit [https://netnet.studio](https://netnet.studio), introduce yourself to netnet and then let it know that you want to sketch (rather than learn). Alternatively, [https://netnet.studio#sketch](https://netnet.studio#sketch) is an even quicker way to go straight to a new blank sketch.
 
