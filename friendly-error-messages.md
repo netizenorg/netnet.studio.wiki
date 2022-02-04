@@ -1,3 +1,5 @@
+In addition to [standard code editor features](Standard-Code-Editor-Features), netnet's editor also has a few extra features aimed at making it easier for beginners and artists to experiment with code, these include [realtime editing](realtime-editing), **friendly error messages** (*this page*) and [tidy code](tidy-code). netnet also provides a few different options for *saving* or *sharing* your work which fall under two categories, what we call [sketches](sketches) (quick single page works) and [projects](projects-github-integration) (works which include other files/assets and are hosted on GitHub)
+
 ![friendly errors](friendly-errors-1.gif)
 
 Errors and bugs are a pretty standard part of the coding process and so various different tools exist for different programming languages to help identify where and what the issue might be so that you can more efficiently debug your code. Most of these tools display error messages using coding lingo which can be alienating for beginners. Even more frustrating is the fact that bugs in HTML and CSS (unlike JavaScript) don't typically return error messages at all (which is something we discuss in a couple of our tutorials).
