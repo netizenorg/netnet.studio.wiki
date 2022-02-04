@@ -9,6 +9,6 @@ We like to say that netnet is an AI-TA (*artificial intelligence teaching assist
 
 A few other references that may be of interest for folks perusing through the wiki:
 
-- [Supporters](support.md): netnet.studio is a non-profit open-source project. We've received support from fantastic institutions to get us to this point, but we need all the help we can get to keep growing and maintaining the project moving forward!
+- [Supporters](support): netnet.studio is a non-profit open-source project. We've received support from fantastic institutions to get us to this point, but we need all the help we can get to keep growing and maintaining the project moving forward!
 - [Contributor's Guide](contributors-guide): learn how to setup a local development environment and help contribute directly to the project.
 - [Data Privacy](Data-Privacy): learn more about our philosophy and unique approach to data privacy
