@@ -2,16 +2,28 @@
 
 netnet.studio is almost entirely a client-side application, but there is some server side logic. For this reason we need to have [nodejs](https://nodejs.org/en/) installed (to get things setup and run the server) as well as [git](https://git-scm.com/). Assuming you have both installed, you can setup a local development environment in a couple easy steps:
 
-1. First, clone the repo (if you've [forked](https://guides.github.com/activities/forking/) netnet.studio, then replace the git URL below with your own)
+1. First, [fork](https://guides.github.com/activities/forking/) the netnet.stuio repo and then clone it to your local computer (replacing "YOUR_USER_NAME" in the git URL below with your own)
 
 ```
-git clone https://github.com/netizenorg/netnet.studio.git
+git clone https://github.com/YOUR_USER_NAME/netnet.studio.git
 ```
 
-2. Then you'll need to `cd` (change directory) into the netnet.studio folder and run the setup. This will create the `.env` file (setting the server's default port to 8001) and download all the dependencies (ie. creating the `node_modules` folder)
+2. Then you'll need to `cd` (change directory) into the netnet.studio folder and create and checkout a new "dev" branch
 
 ```
 cd netnet.studio
+git checkout -b dev
+```
+
+3. now let's setup remote upstream 
+
+```
+git remote add upstream https://github.com/netizenorg/netnet.studio.git
+```
+
+4. lastly run the setup. This will create the `.env` file (setting the server's default port to 8001) and download all the dependencies (ie. creating the `node_modules` folder)
+
+```
 npm run setup
 ```
 
