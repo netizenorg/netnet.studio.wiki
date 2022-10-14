@@ -68,7 +68,7 @@ Every widget you encounter in netnet is either an instance of the base Widget cl
 # <a id="js"></a>The Logic (JavaScript)
 
 At the moment, we haven't found the need to minify, bundle or otherwise obfuscate any of the JavaScript code in this project. We hope to keep it that way, we prefer it when we can **view-source** on a website and read through the code to understand what's going on. All the client-side JavaScript code can be found in the following directories:
-  - **[www/convos](https://github.com/netizenorg/netnet.studio/tree/dev/www/convos)**: This is where we keep the logic and text for various "dialogues" you can have with netnet. For more on how this system works see the [Creating Dialogue](Editing-Dialogue) doc.
+  - **[www/convos](https://github.com/netizenorg/netnet.studio/tree/dev/www/convos)**: This is where we keep the logic and text for various "dialogues" you can have with netnet. For more on how this system works see the [Dialogue System](Dialogue-System) doc.
   - **[www/widgets](https://github.com/netizenorg/netnet.studio/tree/dev/www/widgets)**: this is where all the custom widgets (which extend the base Widget class) are kept. For more on how the Widget system works see the [Creating Widgets](Creating-Widgets) doc.
   - **[www/js](https://github.com/netizenorg/netnet.studio/tree/dev/www/js)**: this is where all the core JavaScript lives, which breaks down as follows:
 
@@ -102,7 +102,7 @@ There are a few global variables used throughout the project by various files:
 
 - **WIDGETS**: netnet's widget system, For more on how the Widget system works see the [Creating Widgets](Creating-Widgets) doc.
 
-- **CONVOS**: the conversations currently loaded into netnet's dialogue system. For more on how this system works see the [Creating Dialogue](Editing-Dialogue) doc.
+- **CONVOS**: the conversations currently loaded into netnet's dialogue system. For more on how this system works see the [Dialogue System](Dialogue-System) doc.
 
 - **utils**: the [utils.js](https://github.com/netizenorg/netnet.studio/blob/dev/www/js/utils.js) contains a collection of utility functions shared by various other files throughout the project. For more on these helper functions see the [Helpers](Helpers) doc.
 
