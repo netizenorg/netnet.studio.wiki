@@ -11,8 +11,7 @@
 
 **DEVELOPMENT**
 
-1. create a "feature" branch `git checkout -b [FEATURE-NAME]`
-  - if necessary `git pull upstream main` to pull updates
+1. create a "feature" branch `git checkout -b [FEATURE-NAME]` (if necessary `git pull upstream main` to pull updates)
 2. work locally, ensuring you're conforming to our coding style `npm run lint` while making commits to the new feature branch and occaisonally/eventually pushing to your fork `git push origin [FEATURE-NAME]`
 3. Create a [PR](https://github.com/netizenorg/netnet.studio/pulls) from your `feature` branch to our `main` branch.
 4. Once your PR has been merged, clean things up before starting on your next feature
