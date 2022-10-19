@@ -43,7 +43,7 @@ cd netnet.studio
 npm run setup
 ```
 
-The setup script will guide you through a series of questions and handle the entire setup for you. You don't need to answer all of the questions the first time around you can always rerun the setup script later to return to any questions you skipped. We love setup scripts because they help lower the barrier to entry for contributors, but they can also (unintentionally) obfuscate the process. For that reason we've also put together document ion for [how to setup a local environment *manually*](Setting-Up-The-Repo-Locally.md) if you're curious.
+The setup script will guide you through a series of questions and handle the entire setup for you. You don't need to answer all of the questions the first time around you can always rerun the setup script later to return to any questions you skipped. We love setup scripts because they help lower the barrier to entry for contributors, but they can also (unintentionally) obfuscate the process. For that reason we've also put together document ion for [how to setup a local environment *manually*](Setting-Up-The-Repo-Locally) if you're curious.
 
 
 # running netnet locally

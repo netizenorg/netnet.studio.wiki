@@ -11,7 +11,7 @@ If you'd like to create a new netnet sketch or an annotated demo/example or fix 
 
 ![creating-a-sketch.gif](creating-a-sketch.gif)
 
-The quickest way to start working on an interactive code example is to go straight to netnet's editor: https://netnet.studio/#sketch and start writing (or copy+paste) some code. The editor includes your standard code editor features as well some special ones designed for creatives learning to code for the first time, you can learn all about these features in our [Sketching](Sktching.md) doc.
+The quickest way to start working on an interactive code example is to go straight to netnet's editor: https://netnet.studio/#sketch and start writing (or copy+paste) some code. The editor includes your standard code editor features as well some special ones designed for creatives learning to code for the first time, you can learn all about these features in our [Sketching](Sktching) doc.
 
 Once you've created something you want to share with a friend, student or collaborator use the save shortcut (`ctrl + s` or `cmd + s` on Mac). Using this shortcuts saves the code currently in the editor into netnet's local session data (see [Data Privacy](Data-Privacy) for more on that), but netnet will also give you the option to "share" this sketch, choose the **"Can I share this sketch?"** option and netnet will open the "Share Widget" which you can use to create a shareable URL that you can copy+paste anywhere. This URL contains a compressed version of the code itself (*see [Anatomy of a netnet URL](Anatomy-of-a-netnet-URL) for more info on that*), this way examples/sketches can be shared with others without the need to create accounts or store any data on our servers (unless you choose to shorten the URL, which can be helpful especially to generate a QR code you can use to quickly test your sketch on a mobile phone).
 
@@ -46,7 +46,7 @@ If you'd like to contribute the example you made to our project so that it appea
 
 ### 1. <a id="fork"></a> "fork" the repo (if you haven't already)
 
-Assuming you've **forked** the [netnet.stuio repo](https://github.com/netizenorg/netnet.studio) as explained in the first step of our tutorial for how to [edit some of netnet's dialogue](editing-dialogue.md#fork), you'll be able to "clone" your fork down from your GitHub account and onto your computer. "Cloning" a repository mean not only tha you're *downloading the code* from your repo, but also a hidden directory called `.git` which contains the git metadata, including the history of changes made to our code thus far. *NOTE: as the name implies a "hidden directory" is a folder in your project that you can't see by default, but most systems (Windows, Mac, Linux) have shortcut keys you can press to display these hidden folders if you're curious. They're hidden for a reason, we're not really supposed to interact with thes files directly, the `git` commands we run in our terminal do that for us.*
+Assuming you've **forked** the [netnet.stuio repo](https://github.com/netizenorg/netnet.studio) as explained in the first step of our tutorial for how to [edit some of netnet's dialogue](editing-dialogue#fork), you'll be able to "clone" your fork down from your GitHub account and onto your computer. "Cloning" a repository mean not only tha you're *downloading the code* from your repo, but also a hidden directory called `.git` which contains the git metadata, including the history of changes made to our code thus far. *NOTE: as the name implies a "hidden directory" is a folder in your project that you can't see by default, but most systems (Windows, Mac, Linux) have shortcut keys you can press to display these hidden folders if you're curious. They're hidden for a reason, we're not really supposed to interact with thes files directly, the `git` commands we run in our terminal do that for us.*
 
 ### 2. <a id="git"></a> make sure you have "git" installed "locally"
 
@@ -111,4 +111,4 @@ If we do give you some feedback or request some changes, the PR will remain open
 
 # next steps
 
-If you want to make another contribution refer to our [contributors guide][contributors-guide.md] to learn how to dive even deeper into the repo!
+If you want to make another contribution refer to our [contributors guide][contributors-guide] to learn how to dive even deeper into the repo!

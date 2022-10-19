@@ -1,6 +1,6 @@
 # Setup a Local Development Environment *MANUALLY*
 
-This page documents how to setup a local development environment manually for those interested in doing things the hard way or for those interested in learning about what exactly our setup script `npm run setup` is doing behind the scenes. For those looking for a much easier way to set things up locally, see our [Contributor Workflow](contributor-workflow.md) doc.
+This page documents how to setup a local development environment manually for those interested in doing things the hard way or for those interested in learning about what exactly our setup script `npm run setup` is doing behind the scenes. For those looking for a much easier way to set things up locally, see our [Contributor Workflow](contributor-workflow) doc.
 
 ## 1. fork our repo
 

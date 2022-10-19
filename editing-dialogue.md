@@ -89,4 +89,4 @@ If we do give you some feedback or request some changes, the PR will remain open
 
 If you want to learn even more about netnet's [Dialogue System](Dialogue-System) you can explore that doc.
 
-If you want to make another contribution refer to our [contributors guide][contributors-guide.md] to learn how to dive even deeper into the repo!
+If you want to make another contribution refer to our [contributors guide][contributors-guide] to learn how to dive even deeper into the repo!
