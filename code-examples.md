@@ -111,4 +111,4 @@ If we do give you some feedback or request some changes, the PR will remain open
 
 # next steps
 
-If you want to make another contribution refer to our [contributors guide][contributors-guide] to learn how to dive even deeper into the repo!
+If you want to make another contribution refer to our [contributors guide](contributors-guide) to learn how to dive even deeper into the repo!
