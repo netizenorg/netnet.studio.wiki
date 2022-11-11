@@ -1,4 +1,4 @@
-We're so glad you want to help improve netnet.studio! If this is your first time contributing to an open source project you'll need to [create a GitHub account](https://github.com/signup), if you've already got one make sure you're [logged in](https://github.com/login). Getting started contributing to an open source project can be tricky and intimidating even for experienced coders. For this reason we've not only documented our [contributor workflow](contributor-workflow) (for those experienced devs) but we've also created a smoother ramp into open source contribution for those new to GitHub. It starts with easier contributions (like editing mistakes you found in netnet's dialogue) and eventually gets into to more complex contributions (like editing netnet's core functionality). Each step not only slowly introduces you to our code base, but also to the process of open source contribution more generally. So, what do you want to work on?
+We're so glad you want to help improve netnet.studio! If this is your first time contributing to an open source project you'll need to [create a GitHub account](https://github.com/signup), if you've already got one make sure you're [logged in](https://github.com/login). Getting started contributing to an open source project can be tricky and intimidating even for experienced coders. For this reason we've not only documented **our [contributor workflow](contributor-workflow) (for those experienced devs)** but we've also created a smoother ramp into open source contribution for those new to GitHub. It starts with easier contributions (like editing mistakes you found in netnet's dialogue) and eventually gets into to more complex contributions (like editing netnet's core functionality). Each step not only slowly introduces you to our code base, but also to the process of open source contribution more generally. So, what do you want to work on?
 
 - ### [edit some of netnet's dialogue](editing-dialogue)
 - ### [edit/create a code example/demo](code-examples)
@@ -7,6 +7,9 @@ We're so glad you want to help improve netnet.studio! If this is your first time
 - ### edit/create a netnet widget
 - ### working on core functionality
 
+-------
+
+## Other Contributor Docs
 
 While the links above are designed to guide you through the process of making different sorts of contributions more gradually. The links below are more conventional and in depth references if you're looking for a more traditional intro to the repo:
 
