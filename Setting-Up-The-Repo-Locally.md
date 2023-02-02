@@ -1,6 +1,6 @@
 # Setup a Local Development Environment *MANUALLY*
 
-This page documents how to setup a local development environment manually for those interested in doing things the hard way or for those interested in learning about what exactly our setup script `npm run setup` is doing behind the scenes. For those looking for a much easier way to set things up locally, see our [Contributor Workflow](contributor-workflow) doc.
+For those looking for a much easier way to set things up locally, see our [Contributor Workflow](contributor-workflow) doc. This page documents how to setup a local development environment manually for those interested in doing things the hard way or for those interested in learning about what exactly our setup script `npm run setup` is doing behind the scenes (the [setup-script.js](https://github.com/netizenorg/netnet.studio/blob/main/my_modules/setup-script.js)).
 
 ## 1. fork our repo
 
@@ -65,23 +65,22 @@ TOKEN_PASSWORD = MAKE_UP_SOME_RANDOM_PASSWORD_HERE
 
 ## 4. install (and update) the dependencies
 
-Lastly, you'll need to install all the server-side (and a few client-side) dependencies, as you would with most nodejs projects, by running:
+Lastly, you'll need to install all the server-side (and a few client-side) dependencies (listed in the [package.json](https://github.com/netizenorg/netnet.studio/blob/fd71acd7c99eca82702600236051a74babc27e09/package.json#L24-L37)), as you would with most nodejs projects, by running:
 
 ```
 npm install
 ```
 
-**Updating Dependencies**
+**Updating Submodules**
 
-A few of these dependencies are maintained by us (@netizenorg) or Nick (@nbriz) in separate repos, the most important of these is netnet's code editor which is an instance of netizen's [netitor](https://github.com/netizenorg/netitor). When updates are pushed to these separate repos you'll need to update your local copy of these modules. The following npm scripts can be used to update these dependencies:
+In addition to the server-side (back-end) dependencies, this repo also contains [git submodules](https://github.com/netizenorg/netnet.studio/blob/main/.gitmodules) for a couple of the client-side (front-end) dependencies, maintained by us (@netizenorg). Specifically, those are the [netnet-standard-library](https://github.com/netizenorg/netnet-standard-library) (itself a collection of other sub-modules) as well as the [netitor](https://github.com/netizenorg/netitor), netnet's core code editor.
 
-- to update the [netitor](https://github.com/netizenorg/netitor) run `npm run update-netitor`
-- to update [Color.js](https://github.com/nbriz/Color) run `npm run update-color`
-- to update [Maths.js](https://github.com/nbriz/Maths) run `npm run update-maths`
-- to update [Averigua.js](https://github.com/nbriz/Averigua) run `npm run update-averigua`
-- to update [FileUploader](https://github.com/nbriz/FileUploader) run `npm run update-dev`
-
-When in doubt, you can always delete your entire `node_modules` folder and simply run `npm install` to download a fresh copy of all the dependencies (including 3rd party server side dependencies, listed in our [package.json](https://github.com/netizenorg/netnet.studio/blob/master/package.json)).
+There are two npm scripts, one for pulling and the other for updating the submodules:
+```
+npm run pull-modules
+npm run update-modules
+```
+You can also `cd` into the individual submodule folders found in [www/js](https://github.com/netizenorg/netnet.studio/tree/main/www/js) and pull the code using `git pull`
 
 
 ## 5. running the local server
