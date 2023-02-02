@@ -7,7 +7,7 @@ Getting started contributing to an open source project can be tricky and intimid
 - ### edit/create a netnet widget
 - ### create a new interactive tutorial
 - ### working on core functionality
-
+<br><br>
 **contributing to netnet dependencies/submodules**
 - ### create a new netitor color scheme
 - ### working on the netitor's friendly errors
