@@ -4,10 +4,17 @@ Getting started contributing to an open source project can be tricky and intimid
 
 - ### [edit some of netnet's dialogue](editing-dialogue)
 - ### [edit/create a code example/demo](code-examples)
-- ### create a new netitor color scheme
-- ### create a new interactive tutorial
 - ### edit/create a netnet widget
+- ### create a new interactive tutorial
 - ### working on core functionality
+
+**contributing to netnet dependencies/submodules**
+- ### create a new netitor color scheme
+- ### working on the netitor's friendly errors
+- ### working on the netitor's edu info
+- ### working on the netitor's hinter (auto-complete snippets)
+- ### working on the netnet-standard-library (nn.min.js)
+
 
 -------
 
