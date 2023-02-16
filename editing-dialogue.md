@@ -17,7 +17,7 @@ The process goes like this...
 
 If you haven't already created a "fork" of our repo, you'll need to do this first!
 
-First, click on the Fork icon on the top-right hand corner of [netnet's repo page](https://github.com/nbriz/netnet.studio), the fork icon should also be on the top-right corner of this page. This will create a linked copy (fork) of our repo onto your personal GitHub account. You can't edit our repo directly, but you will be able to edit your *fork* of our repo and later submit those edits via a "pull request" (more on that later).
+First, click on the Fork icon on the top-right hand corner of [netnet's repo page](https://github.com/netizenorg/netnet.studio), the fork icon should also be on the top-right corner of this page. This will create a linked copy (fork) of our repo onto your personal GitHub account. You can't edit our repo directly, but you will be able to edit your *fork* of our repo and later submit those edits via a "pull request" (more on that later).
 
 [For **more information** on **forks** click here!](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-forks)
 
