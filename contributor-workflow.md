@@ -120,12 +120,13 @@ git branch --delete [FEATURE-NAME]
 
 # updating dependencies
 
-There are a few dependencies that we (@netizenorg) or Nick (@nbriz) maintain in separate repos, most important of which is netnet's code editor which is an instance of netizen's [netitor](https://github.com/netizenorg/netitor). When updates are pushed to these separate repos you'll need to update your local copy of these modules. The following npm scripts can be used to update these dependencies:
+During the initial `npm run setup`, netnet would have installed a series of dependencies. In addition to the server-side (back-end) dependencies, this repo also contains [git submodules](https://github.com/netizenorg/netnet.studio/blob/main/.gitmodules) for a couple of the client-side (front-end) dependencies, maintained by us (@netizenorg). Specifically, those are the [netnet-standard-library](https://github.com/netizenorg/netnet-standard-library) (itself a collection of other sub-modules) as well as the [netitor](https://github.com/netizenorg/netitor), netnet's core code editor.
 
-- to update the [netitor](https://github.com/netizenorg/netitor) run `npm run update-netitor`
-- to update [Color.js](https://github.com/nbriz/Color) run `npm run update-color`
-- to update [Maths.js](https://github.com/nbriz/Maths) run `npm run update-maths`
-- to update [Averigua.js](https://github.com/nbriz/Averigua) run `npm run update-averigua`
-- to update [FileUploader](https://github.com/nbriz/FileUploader) run `npm run update-dev`
+**occasionally we may update these, if/when that happens you'll want to pull those updates to your local repository as well.**
 
-When in doubt, you can always delete your entire `node_modules` folder and simply run `npm install` to download a fresh copy of all the dependencies (including 3rd party server side dependencies, listed in our [package.json](https://github.com/netizenorg/netnet.studio/blob/main/package.json)).
+There are two npm scripts, one for pulling and the other for updating the submodules:
+```
+npm run pull-modules
+npm run update-modules
+```
+You can also `cd` into the individual submodule folders found in [www/js](https://github.com/netizenorg/netnet.studio/tree/main/www/js) and pull the code using `git pull`
