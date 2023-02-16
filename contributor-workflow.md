@@ -94,7 +94,7 @@ git commit -m "a brief but useful message"
 Push your changes to your fork:
 
 ```
-git push origin master
+git push origin main
 ```
 
 #### create a PR (pull request)
@@ -128,4 +128,4 @@ There are a few dependencies that we (@netizenorg) or Nick (@nbriz) maintain in 
 - to update [Averigua.js](https://github.com/nbriz/Averigua) run `npm run update-averigua`
 - to update [FileUploader](https://github.com/nbriz/FileUploader) run `npm run update-dev`
 
-When in doubt, you can always delete your entire `node_modules` folder and simply run `npm install` to download a fresh copy of all the dependencies (including 3rd party server side dependencies, listed in our [package.json](https://github.com/netizenorg/netnet.studio/blob/master/package.json)).
+When in doubt, you can always delete your entire `node_modules` folder and simply run `npm install` to download a fresh copy of all the dependencies (including 3rd party server side dependencies, listed in our [package.json](https://github.com/netizenorg/netnet.studio/blob/main/package.json)).
