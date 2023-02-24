@@ -91,10 +91,10 @@ Commit significant changes to your feature branch as you work (ensuring you don'
 git commit -m "a brief but useful message"
 ```
 
-Push your changes to your fork:
+Push your changes to your fork's feature branch:
 
 ```
-git push origin main
+git push origin [FEATURE-NAME]
 ```
 
 #### create a PR (pull request)
