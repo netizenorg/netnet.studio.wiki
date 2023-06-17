@@ -38,7 +38,6 @@ As is customary among netizens who hand craft their homepages, our `index.html` 
 
 ```
 /fonts                # all the fonts we're using
-/libs                 # defaults styles used by <code-example> custom element
 text-bubbles.css      # styles for the <text-bubble> custom element
 
 widget-styles.css     # styles for base Widget class
