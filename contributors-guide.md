@@ -6,7 +6,7 @@ Getting started contributing to an open source project can be tricky and intimid
 2. ### [edit/create a code example/demo](code-examples)
 3. ### edit/create a netnet widget
 4. ### create a new interactive tutorial
-5. ### working on core functionality
+5. ### [working on core functionality](working-on-core-functionality)
 <br><br>
 **contributing to netnet dependencies/submodules**
 1. ### create a new netitor color scheme
