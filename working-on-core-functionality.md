@@ -1,8 +1,8 @@
-(WIP)
+¤¸¸.•´¯`•¸¸.•..>> WIP!!! <<..•.¸¸•´¯`•.¸¸¤
 
-### CSS
+### Writing styles in the core repository
 
-To maintain consistency, styles are written using [BEM](https://getbem.com/introduction/) as a class-naming methodology, while declarations are loosely based on [Idiotmatic CSS](https://github.com/necolas/idiomatic-css).
+To maintain consistency, styles are written using [BEM](https://getbem.com/introduction/) as a class-naming methodology, while declarations are loosely based on [Idiomatic CSS](https://github.com/necolas/idiomatic-css).
 
 Don't worry if these concepts are unfamiliar! These aren't strict rules -- we're still working on refactoring older CSS to comply as with this as I write it -- but having these systems as guidelines may make it easier to write or find CSS in the repository if you're a new or returning contributor.
 
@@ -76,3 +76,5 @@ When writing HTML, modified classes should be used succeeding their parent class
 <button class="pill-btn></button>
 <button class="pill-btn pill-btn--secondary"></button>
 ```
+
+## Idiomatic CSS
