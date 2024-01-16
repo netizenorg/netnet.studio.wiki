@@ -2,7 +2,7 @@
 
 ### CSS
 
-To maintain consistency, styles are written using (BEM)[https://getbem.com/introduction/] as a class-naming methodology, while declarations are loosely based on [Idiotmatic CSS](https://github.com/necolas/idiomatic-css).
+To maintain consistency, styles are written using [BEM](https://getbem.com/introduction/) as a class-naming methodology, while declarations are loosely based on [Idiotmatic CSS](https://github.com/necolas/idiomatic-css).
 
 Don't worry if these concepts are unfamiliar! These aren't strict rules -- we're still working on refactoring older CSS to comply as with this as I write it -- but having these systems as guidelines may make it easier to write or find CSS in the repository if you're a new or returning contributor.
 
