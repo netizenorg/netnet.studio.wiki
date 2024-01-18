@@ -29,7 +29,7 @@ An example would be `.pill-btn` taken from `core/styles/buttons.css`.
 }
 ```
 
-An **element**, on the other hand, is entirely dependent on an established block. In other words, it denotes a part of a block that is inside of -- and only meaningful within -- its parent. Thinking of the cascade, elements don't inherit their parent block's styles, which is why it's not a modifier. They are, however, semantically tied to their parent blocks due to their specificity to them. They are written using two underscores to denote its element status: `[parent-block]__[child-element]`. 
+An **element**, on the other hand, is entirely dependent on an established block. In other words, it denotes a part of a block that is inside of -- and only meaningful within -- its parent. Thinking of the cascade, elements don't inherit their parent block's styles; rather, they are semantically tied to their parent blocks due to their specificity. They are written using two underscores to denote its element status: `[parent-block]__[child-element]`. 
 
 Good examples of elements can be found in `widgets/styles.css`.
 ```
