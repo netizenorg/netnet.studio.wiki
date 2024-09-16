@@ -77,7 +77,9 @@ When writing HTML, modified classes should be used succeeding their base classes
 ### Idiomatic CSS
 We're writing declarations in [order of related properties](https://github.com/necolas/idiomatic-css?tab=readme-ov-file#declaration-order).
 
-``` /* https://github.com/necolas/idiomatic-css?tab=readme-ov-file */
+``` 
+/* https://github.com/necolas/idiomatic-css?tab=readme-ov-file */
+
 .selector {
     /* Positioning */
     position: absolute;
