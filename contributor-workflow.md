@@ -81,7 +81,7 @@ npm run lint
 
 But that can get annoying, so it's better to just install a [standard plugin](https://standardjs.com/#are-there-text-editor-plugins) for your preferred code editor. This way we do our linting as we code and don't have to worry about running this command and then going through all the required changes in order to conform to the style guide after the fact.
 
-When writing any CSS, we're doing our best to stick to [BEM](http://getbem.com/introduction/), refer to this post on [CSS-Tricks](https://css-tricks.com/bem-101/) for a general introduction. Head to [Writing Styles in the Core Repository](https://github.com/netizenorg/netnet.studio/wiki/working-on-core-functionality#writing-styles-in-the-core-repository) for more detail information.
+When writing any CSS, we're doing our best to stick to [BEM](http://getbem.com/introduction/), refer to this post on [CSS-Tricks](https://css-tricks.com/bem-101/) for a general introduction. Head to [Writing Styles in the Core Repository](https://github.com/netizenorg/netnet.studio/wiki/working-on-core-functionality#writing-styles-in-the-core-repository) for more detailed information.
 
 #### commit and push your changes
 
