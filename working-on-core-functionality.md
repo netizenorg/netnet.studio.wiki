@@ -8,9 +8,9 @@ Don't worry if these concepts are unfamiliar! These aren't strict rules -- but h
 
 BEM stands for **Block**, **Element**, **Modifier**. It is a methodology of writing class names.
 
-A **block** is something unique on the page that is independent and meaningful on its own. It can be used in one or more locations. Its class is an opportunity to straightforwardly describe what it is naming, and should be written in kebob case.
+A **block** is something unique on the page that is independent and meaningful on its own. It can be used in one or more locations across the site. A block is an opportunity to straightforwardly describe name something with a descriptive class, and should be written in kebob case.
 
-An example would be `.pill-btn` taken from `core/styles/buttons.css`.
+An example would be `.pill-btn` taken from `core/styles/buttons.css`. Pills, a rounded design for buttons, are used in multiple places across netnet.
 ```
 .pill-btn {
   position: relative;
@@ -27,9 +27,9 @@ An example would be `.pill-btn` taken from `core/styles/buttons.css`.
 }
 ```
 
-An **element**, on the other hand, is entirely dependent on an established block. In other words, it denotes a part of a block that is inside of -- and only meaningful within -- its parent. Thinking of the cascade, elements don't inherit their parent block's styles; rather, they are semantically tied to their parent blocks due to their specificity. They are written using two underscores to denote its element status: `[parent-block]__[child-element]`. 
+An **element**, on the other hand, is entirely dependent on an established block. In other words, it denotes a part of a block that is inside of -- and only meaningful within -- its parent. In the context of cascading styles, **elements** don't inherit their parent block's styles; rather, their classes are semantically tied to their parent blocks due to their specificity. They are written using two underscores to denote its element status: `[parent-block]__[child-element]`. 
 
-Good examples of elements can be found in `widgets/styles.css`.
+Good examples of **elements** can be found in `widgets/styles.css`.
 ```
 .widget {
   position: absolute;
@@ -49,9 +49,9 @@ Good examples of elements can be found in `widgets/styles.css`.
 }
 ```
 
-While `.widget` is a block to declare general styles for the entirety of a widget, `.widget__top` is an element that declares styles only for the top portion of a widget (I can add an image here later to better describe this). It's not used anywhere else on the site.
+While `.widget` is a block declaring general styles for widgets, `.widget__top` is an **element** that declares styles only for the top bar of a widget. It's not used anywhere on netnet besides on the inside of a widget.
 
-Now, onto **modifiers**! Once a block or element is established, there may be variations of it for altered use across the site. This is where modifiers come in, distinguished by adding a `--[modifier]` flag to the parent class name. Modifiers can be used on a block or element class to change an aspect of its parent's behavior. They are additive, meaning one block or element can take many modifiers, if necessary. Modifier classes should declare only what it intends to change about its parent class.
+Now, onto **modifiers**! Once a block or element is established, there may be variations of it for altered use across the site. This is where modifiers come in, distinguished by adding a `--[modifier]` flag to the parent class name. Modifiers can be used on a block or element class to change an aspect of its base behavior. They are additive, meaning one block or element can take many modifiers, if necessary. Modifier classes should declare only what it intends to change about its parent class.
 
 An example would be `.pill-btn`'s `--secondary` state, which features alternative colors and slightly different sizing, used in various cases across netnet (to denote a different meaning or to maintain visibility).
 ```
@@ -68,12 +68,40 @@ An example would be `.pill-btn`'s `--secondary` state, which features alternativ
 }
 ```
 
-When writing HTML, modified classes should be used succeeding their parent classes, offering various ways to mix and match core design elements with modified states. Using the two above examples together to create a pill button and a secondary pill button, respectively, would look like this in HTML:
+When writing HTML, modified classes should be used succeeding their base classes, offering various ways to mix and match core design elements with modified states. `[class] [class]--[modifier]`. Using the above example to create a secondary pill button would look like this in HTML:
 
 ```
-<button class="pill-btn></button>
 <button class="pill-btn pill-btn--secondary"></button>
 ```
 
 ### Idiomatic CSS
-*+ WIP
+We're writing declarations in [order of related properties](https://github.com/necolas/idiomatic-css?tab=readme-ov-file#declaration-order).
+
+``` /* https://github.com/necolas/idiomatic-css?tab=readme-ov-file */
+.selector {
+    /* Positioning */
+    position: absolute;
+    z-index: 10;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    /* Display & Box Model */
+    display: inline-block;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 100px;
+    height: 100px;
+    padding: 10px;
+    border: 10px solid #333;
+    margin: 10px;
+
+    /* Other */
+    background: #000;
+    color: #fff;
+    font-family: sans-serif;
+    font-size: 16px;
+    text-align: right;
+}
+```
