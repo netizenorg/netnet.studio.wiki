@@ -74,7 +74,7 @@ Don't worry if these concepts are unfamiliar! These aren't strict rules -- but h
 
 BEM stands for **Block**, **Element**, **Modifier**. It is a methodology of writing class names.
 
-A **block** is something unique on the page that is independent and meaningful on its own. It can be used in one or more locations across the site. A block is an opportunity to straightforwardly describe name something with a descriptive class, and should be written in kebob case.
+A **block** is something unique on the page that is independent and meaningful on its own. It can be used in one or more locations across the site. A block is an opportunity to straightforwardly name something with a descriptive class, and should be written in kebob case.
 
 An example would be `.pill-btn` taken from `core/styles/buttons.css`. Pills, a rounded design for buttons, are used in multiple places across netnet.
 ```
@@ -93,7 +93,7 @@ An example would be `.pill-btn` taken from `core/styles/buttons.css`. Pills, a r
 }
 ```
 
-An **element**, on the other hand, is entirely dependent on an established block. In other words, it denotes a part of a block that is inside of -- and only meaningful within -- its parent. In the context of cascading styles, **elements** don't inherit their parent block's styles; rather, their classes are semantically tied to their parent blocks due to their specificity. They are written using two underscores to denote its element status: `[parent-block]__[child-element]`. 
+An **element**, on the other hand, is entirely dependent on an established block. In other words, it denotes a part of a block that is inside of -- and only meaningful within -- its parent. In the context of cascading styles, **elements** don't inherit their parent block's styles; rather, they are are semantically tied to their parent blocks due to their specificity. They are written using two underscores to denote its element status: `[parent-block]__[child-element]`. 
 
 Good examples of **elements** can be found in `widgets/styles.css`.
 ```
