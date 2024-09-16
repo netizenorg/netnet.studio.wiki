@@ -64,6 +64,116 @@ We've created a few [custom elements](https://developer.mozilla.org/en-US/docs/W
 
 Every widget you encounter in netnet is either an instance of the base Widget class (more on that below) or some other Widget extended from this base class. The [widget-styles.css](https://github.com/netizenorg/netnet.studio/blob/dev/www/css/widget-styles.css) is the stylesheet for this base Widget class and thus applies to every widget. Widget's can of course contain their own specific styles, these are either defined in their their `this.innerHTML` template strings or in a separate stylesheet. At the moment there are two *types* of widgets that have their own stylesheets, the HyperVideoPlayer [www/css/hvp-ui.css](hhttps://github.com/netizenorg/netnet.studio/blob/dev/www/css/hvp-ui.css) and the reference widgets (HTMLReference, CSSReference and JSReference) [www/css/reference-widgets.css](https://github.com/netizenorg/netnet.studio/blob/dev/www/css/reference-widget.css).
 
+## CSS styleguide
+
+As mentioned previously, styles are written using [BEM](https://getbem.com/introduction/) as a class-naming methodology. Declarations are loosely based on [Idiomatic CSS](https://github.com/necolas/idiomatic-css).
+
+Don't worry if these concepts are unfamiliar! These aren't strict rules -- but having these systems as guidelines may make it easier to write or find CSS in the repository if you're a new or returning contributor.
+
+### BEM
+
+BEM stands for **Block**, **Element**, **Modifier**. It is a methodology of writing class names.
+
+A **block** is something unique on the page that is independent and meaningful on its own. It can be used in one or more locations across the site. A block is an opportunity to straightforwardly describe name something with a descriptive class, and should be written in kebob case.
+
+An example would be `.pill-btn` taken from `core/styles/buttons.css`. Pills, a rounded design for buttons, are used in multiple places across netnet.
+```
+.pill-btn {
+  position: relative;
+
+  padding: 5px 15px;
+  border: none;
+  border-radius: 25px;
+  margin-right: 0 5px 0 0;
+
+  color: var(--bg-color);
+  background: var(--fg-color);
+
+  ...
+}
+```
+
+An **element**, on the other hand, is entirely dependent on an established block. In other words, it denotes a part of a block that is inside of -- and only meaningful within -- its parent. In the context of cascading styles, **elements** don't inherit their parent block's styles; rather, their classes are semantically tied to their parent blocks due to their specificity. They are written using two underscores to denote its element status: `[parent-block]__[child-element]`. 
+
+Good examples of **elements** can be found in `widgets/styles.css`.
+```
+.widget {
+  position: absolute;
+
+  min-width: 200px;
+  min-height: 150px;
+  
+  ...
+}
+
+.widget__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  ...
+}
+```
+
+While `.widget` is a block declaring general styles for widgets, `.widget__top` is an **element** that declares styles only for the top bar of a widget. It's not used anywhere on netnet besides on the inside of a widget.
+
+Now, onto **modifiers**! Once a block or element is established, there may be variations of it for altered use across the site. This is where modifiers come in, distinguished by adding a `--[modifier]` flag to the parent class name. Modifiers can be used on a block or element class to change an aspect of its base behavior. They are additive, meaning one block or element can take many modifiers, if necessary. Modifier classes should declare only what it intends to change about its parent class.
+
+An example would be `.pill-btn`'s `--secondary` state, which features alternative colors and slightly different sizing, used in various cases across netnet (to denote a different meaning or to maintain visibility).
+```
+.pill-btn--secondary {
+  display: inline-block;
+
+  padding: 5px 10px;
+  border: 1px solid var(--netizen-meta);
+
+  color: var(--netizen-meta);
+  background-color: var(--bg-color);
+
+  ...
+}
+```
+
+When writing HTML, modified classes should be used succeeding their base classes, offering various ways to mix and match core design elements with modified states. `[class] [class]--[modifier]`. Using the above example to create a secondary pill button would look like this in HTML:
+
+```
+<button class="pill-btn pill-btn--secondary"></button>
+```
+
+### Idiomatic CSS
+We're writing declarations in [order of related properties](https://github.com/necolas/idiomatic-css?tab=readme-ov-file#declaration-order).
+
+``` 
+/* https://github.com/necolas/idiomatic-css?tab=readme-ov-file */
+
+.selector {
+    /* Positioning */
+    position: absolute;
+    z-index: 10;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    /* Display & Box Model */
+    display: inline-block;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 100px;
+    height: 100px;
+    padding: 10px;
+    border: 10px solid #333;
+    margin: 10px;
+
+    /* Other */
+    background: #000;
+    color: #fff;
+    font-family: sans-serif;
+    font-size: 16px;
+    text-align: right;
+}
+```
+
 # <a id="js"></a>The Logic (JavaScript)
 
 At the moment, we haven't found the need to minify, bundle or otherwise obfuscate any of the JavaScript code in this project. We hope to keep it that way, we prefer it when we can **view-source** on a website and read through the code to understand what's going on. All the client-side JavaScript code can be found in the following directories:
