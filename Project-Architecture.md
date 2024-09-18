@@ -117,7 +117,7 @@ Good examples of **elements** can be found in `widgets/styles.css`.
 
 While `.widget` is a block declaring general styles for widgets, `.widget__top` is an **element** that declares styles only for the top bar of a widget. It's not used anywhere on netnet besides on the inside of a widget.
 
-Now, onto **modifiers**! Once a block or element is established, there may be variations of it for altered use across the site. This is where modifiers come in, distinguished by adding a `--[modifier]` flag to the class name. Modifiers can be used on a block or element class to change an aspect of its base behavior. They are additive, meaning one block or element can take many modifiers, if necessary. Modifier classes should declare only what it intends to change about its parent class.
+Now, onto **modifiers**! Once a block or element is established, there may be variations of it for altered use across the site. This is where **modifiers** come in, distinguished by adding a `--[modifier]` flag to the class name. **Modifiers** can be used on a block or element class to change an aspect of its base behavior. They are additive, meaning one block or element can take many modifiers, if necessary. Modifier classes should declare only what it intends to change about its parent class.
 
 An example would be `.pill-btn`'s `--secondary` state, which features alternative colors and slightly different sizing, used in various cases across netnet (to denote a different meaning or to maintain visibility).
 ```
@@ -142,9 +142,9 @@ When writing HTML, modified classes should be used succeeding their base classes
 
 ### Idiomatic CSS
 
-Right now, the only aspect of (Idiomatic CSS)[https://github.com/necolas/idiomatic-css] we're adopting is a consistent declaration order format. We'll likely adopt more in the future. 
+Right now, the only aspect of [Idiomatic CSS](https://github.com/necolas/idiomatic-css) we're adopting is a consistent declaration order format. We'll likely adopt more in the future. 
 
-We're writing declarations in [order of related properties](https://github.com/necolas/idiomatic-css?tab=readme-ov-file#declaration-order). Positioning -> Display -> Box Model ((from outside in)[https://every-layout.dev/rudiments/boxes/#the-box-model]) -> Color -> Type -> Animation. These are loose rules to adopt going forward with the intention of fleshing out stricter rules as we go!
+We're writing declarations in [order of related properties](https://github.com/necolas/idiomatic-css?tab=readme-ov-file#declaration-order). Positioning -> Display -> Box Model ([from outside in](https://every-layout.dev/rudiments/boxes/#the-box-model)) -> Color -> Type -> Animation. These are loose rules to adopt going forward with the intention of fleshing out stricter rules as we go!
 
 ``` 
 .selector {
