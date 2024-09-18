@@ -141,11 +141,12 @@ When writing HTML, modified classes should be used succeeding their base classes
 ```
 
 ### Idiomatic CSS
-We're writing declarations in [order of related properties](https://github.com/necolas/idiomatic-css?tab=readme-ov-file#declaration-order).
+
+Right now, the only aspect of Idiomatic CSS we're adopting is a consistent declaration order format. We'll likely adopt more in the future. 
+
+We're writing declarations in [order of related properties](https://github.com/necolas/idiomatic-css?tab=readme-ov-file#declaration-order). Positioning -> Display -> Box Model ((from outside in)[https://every-layout.dev/rudiments/boxes/#the-box-model]) -> Color -> Type -> Animation. These are loose rules to adopt going forward with the intention of fleshing out stricter rules as we go!
 
 ``` 
-/* https://github.com/necolas/idiomatic-css?tab=readme-ov-file */
-
 .selector {
     /* Positioning */
     position: absolute;
@@ -155,22 +156,31 @@ We're writing declarations in [order of related properties](https://github.com/n
     bottom: 0;
     left: 0;
 
-    /* Display & Box Model */
+    /* Display */
     display: inline-block;
     overflow: hidden;
     box-sizing: border-box;
-    width: 100px;
-    height: 100px;
-    padding: 10px;
-    border: 10px solid #333;
-    margin: 10px;
+    visibility: visible;
+    opacity: 1;
 
-    /* Other */
-    background: #000;
+    /* Box Model */
+    margin: 10px;
+    outline: 1px solid #000;
+    border: 10px solid #333;
+    padding: 10px;
+
+    /* Color */
     color: #fff;
+    background: #000;
+
+    /* Type */
     font-family: sans-serif;
     font-size: 16px;
     text-align: right;
+    white-space: nowrap;
+
+    /* Animation */
+    transition: color .1s ease,
 }
 ```
 
