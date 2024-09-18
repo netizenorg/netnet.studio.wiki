@@ -117,7 +117,7 @@ Good examples of **elements** can be found in `widgets/styles.css`.
 
 While `.widget` is a block declaring general styles for widgets, `.widget__top` is an **element** that declares styles only for the top bar of a widget. It's not used anywhere on netnet besides on the inside of a widget.
 
-Now, onto **modifiers**! Once a block or element is established, there may be variations of it for altered use across the site. This is where modifiers come in, distinguished by adding a `--[modifier]` flag to the parent class name. Modifiers can be used on a block or element class to change an aspect of its base behavior. They are additive, meaning one block or element can take many modifiers, if necessary. Modifier classes should declare only what it intends to change about its parent class.
+Now, onto **modifiers**! Once a block or element is established, there may be variations of it for altered use across the site. This is where modifiers come in, distinguished by adding a `--[modifier]` flag to the class name. Modifiers can be used on a block or element class to change an aspect of its base behavior. They are additive, meaning one block or element can take many modifiers, if necessary. Modifier classes should declare only what it intends to change about its parent class.
 
 An example would be `.pill-btn`'s `--secondary` state, which features alternative colors and slightly different sizing, used in various cases across netnet (to denote a different meaning or to maintain visibility).
 ```
