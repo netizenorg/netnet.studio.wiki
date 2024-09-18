@@ -142,7 +142,7 @@ When writing HTML, modified classes should be used succeeding their base classes
 
 ### Idiomatic CSS
 
-Right now, the only aspect of Idiomatic CSS we're adopting is a consistent declaration order format. We'll likely adopt more in the future. 
+Right now, the only aspect of (Idiomatic CSS)[https://github.com/necolas/idiomatic-css] we're adopting is a consistent declaration order format. We'll likely adopt more in the future. 
 
 We're writing declarations in [order of related properties](https://github.com/necolas/idiomatic-css?tab=readme-ov-file#declaration-order). Positioning -> Display -> Box Model ((from outside in)[https://every-layout.dev/rudiments/boxes/#the-box-model]) -> Color -> Type -> Animation. These are loose rules to adopt going forward with the intention of fleshing out stricter rules as we go!
 
