@@ -120,6 +120,7 @@ While `.widget` is a block declaring general styles for widgets, `.widget__top` 
 Now, onto **modifiers**! Once a block or element is established, there may be variations of it for altered use across the site. This is where **modifiers** come in, distinguished by adding a `--[modifier]` flag to the class name. **Modifiers** can be used on a block or element class to change an aspect of its base behavior. They are additive, meaning one block or element can take many modifiers, if necessary. Modifier classes should declare only what it intends to change about its parent class.
 
 An example would be `.pill-btn`'s `--secondary` state, which features alternative colors and slightly different sizing, used in various cases across netnet (to denote a different meaning or to maintain visibility).
+
 ```
 .pill-btn--secondary {
   display: inline-block;
@@ -180,7 +181,7 @@ We're writing declarations in [order of related properties](https://github.com/n
     white-space: nowrap;
 
     /* Animation */
-    transition: color .1s ease,
+    transition: color .1s ease;
 }
 ```
 
