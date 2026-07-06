@@ -1,3 +1,7 @@
+
+# ⚠️ THESE DOCS ARE OUT OF DATE ⚠️ 
+## updated docs here: [https://netnet.studio/docs/](https://netnet.studio/docs/)
+
 ![netnet](netnet-crop.png)
 
 Welcome netizens to the netnet.studio wiki! Here you'll find general info on what netnet is and how it works, as well as guides for how to help support and contribute to the netnet.studio repo.
