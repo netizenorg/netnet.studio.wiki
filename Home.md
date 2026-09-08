@@ -2,6 +2,8 @@
 # ⚠️ THESE DOCS ARE OUT OF DATE ⚠️ 
 ## updated docs here: [https://netnet.studio/docs/](https://netnet.studio/docs/)
 
+
+<!--
 ![netnet](netnet-crop.png)
 
 Welcome netizens to the netnet.studio wiki! Here you'll find general info on what netnet is and how it works, as well as guides for how to help support and contribute to the netnet.studio repo.
@@ -16,3 +18,4 @@ A few other references that may be of interest for folks perusing through the wi
 - [Supporters](support): netnet.studio is a non-profit open-source project. We've received support from fantastic institutions to get us to this point, but we need all the help we can get to keep growing and maintaining the project moving forward!
 - [Contributor's Guide](contributors-guide): learn how to setup a local development environment and help contribute directly to the project.
 - [Data Privacy](Data-and-Privacy): learn more about our philosophy and unique approach to data privacy
+-->
